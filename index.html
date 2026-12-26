@@ -207,50 +207,55 @@
       </details>
     </div>
 
-    <!-- Panel de Filtros -->
-    <section class="filters-panel" aria-label="Filtros de partidos">
-      <div class="filters-row">
-        <div class="filter-group">
-          <div class="filter-label-row">
-            <span class="filter-label">Deportes <small>(selección múltiple)</small></span>
-            <button type="button" id="sports-all-btn" class="link-btn" hidden>Marcar todos</button>
-          </div>
-          <div class="sport-chips" role="group" aria-label="Filtrar por deporte">
-            <button type="button" class="sport-chip is-active" data-sport="bc" aria-pressed="true">
-              <span class="sport-dot dot-bc" aria-hidden="true"></span>
-              <span>Baloncesto</span>
-              <span class="chip-count" id="count-bc">6</span>
-            </button>
-            <button type="button" class="sport-chip is-active" data-sport="f7" aria-pressed="true">
-              <span class="sport-dot dot-f7" aria-hidden="true"></span>
-              <span>Fútbol 7</span>
-              <span class="chip-count" id="count-f7">4</span>
-            </button>
-            <button type="button" class="sport-chip is-active" data-sport="vb" aria-pressed="true">
-              <span class="sport-dot dot-vb" aria-hidden="true"></span>
-              <span>Voleibol</span>
-              <span class="chip-count" id="count-vb">3</span>
-            </button>
-            <button type="button" class="fav-filter-chip" id="fav-filter-btn" aria-pressed="false" title="Mostrar solo tus equipos favoritos guardados en este móvil">
-              <span class="fav-star-icon" aria-hidden="true">★</span>
-              <span>Mis equipos</span>
-              <span class="chip-count" id="count-fav">0</span>
-            </button>
-          </div>
-        </div>
-      </div>
+    <!-- Pestañas principales: Calendario (partidos + cruces) | Encuentros cruce -->
+    <div class="view-tabs" role="tablist" aria-label="Vista del programa">
+      <button type="button" id="tab-calendario" class="view-tab is-active" role="tab" aria-selected="true" data-tab="calendario">
+        <span class="view-tab-label">Calendario diario</span>
+        <span class="view-tab-count" id="tab-count-calendario">—</span>
+      </button>
+      <button type="button" id="tab-cruces" class="view-tab" role="tab" aria-selected="false" data-tab="cruces">
+        <span class="view-tab-label">Encuentros cruce</span>
+        <span class="view-tab-count" id="tab-count-cruces">8</span>
+      </button>
+    </div>
 
-      <div class="filters-row filters-row-split">
+    <!-- Panel de Filtros -->
+    <section class="filters-panel" aria-label="Filtros">
+      <div class="filters-row filters-row-team">
         <div class="filter-group">
           <label class="filter-label" for="team-select">Equipo específico (13 equipos)</label>
           <select id="team-select" class="filter-select">
             <option value="all">Todos los equipos de El Pilar (13)</option>
           </select>
         </div>
+        <button type="button" class="fav-filter-chip" id="fav-filter-btn" aria-pressed="false" title="Mostrar solo tus equipos favoritos guardados en este móvil">
+          <span class="fav-star-icon" aria-hidden="true">★</span>
+          <span>Mis equipos</span>
+          <span class="chip-count" id="count-fav">0</span>
+        </button>
+      </div>
 
+      <div class="filters-row">
         <div class="filter-group">
-          <span class="filter-label">Categoría y género</span>
+          <div class="filter-label-row">
+            <span class="filter-label">Deporte, categoría y género</span>
+            <button type="button" id="sports-all-btn" class="link-btn" hidden>Todos los deportes</button>
+          </div>
           <div class="mini-chips-row">
+            <div class="mini-chips mini-chips-sports" role="group" aria-label="Filtrar por deporte (selección múltiple)">
+              <button type="button" class="mini-chip sport-chip is-active" data-sport="bc" aria-pressed="true" title="Baloncesto (selección múltiple)">
+                <span class="sport-dot dot-bc" aria-hidden="true"></span>
+                <span>Balonc.</span>
+              </button>
+              <button type="button" class="mini-chip sport-chip is-active" data-sport="f7" aria-pressed="true" title="Fútbol 7 (selección múltiple)">
+                <span class="sport-dot dot-f7" aria-hidden="true"></span>
+                <span>Fútbol 7</span>
+              </button>
+              <button type="button" class="mini-chip sport-chip is-active" data-sport="vb" aria-pressed="true" title="Voleibol (selección múltiple)">
+                <span class="sport-dot dot-vb" aria-hidden="true"></span>
+                <span>Vóley</span>
+              </button>
+            </div>
             <div class="mini-chips" role="group" aria-label="Filtrar por categoría">
               <button type="button" class="mini-chip is-active" data-cat="all" aria-pressed="true">Todas</button>
               <button type="button" class="mini-chip" data-cat="a" aria-pressed="false">Alevín</button>
@@ -447,6 +452,7 @@
   </dialog>
 
   <script src="data/partidos-fallback.js"></script>
+  <script src="data/encuentros-cruce.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
