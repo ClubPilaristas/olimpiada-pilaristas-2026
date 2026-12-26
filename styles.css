@@ -618,6 +618,21 @@ body {
   border-left-color: var(--sky);
 }
 
+.info-card-event {
+  border-left-color: var(--gold);
+  background: #FFFDF6;
+}
+
+.info-card-rain {
+  border-left-color: #0E7490;
+  background: #F4FAFC;
+}
+
+.info-card-paralela {
+  border-left-color: #0A7B5C;
+  background: #F3FBF8;
+}
+
 .info-card-tag {
   font-size: 0.68rem;
   font-weight: 700;
