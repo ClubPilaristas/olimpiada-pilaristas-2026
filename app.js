@@ -95,6 +95,8 @@ const CONFIG = {
 const state = {
   dataset: null,
   isPreviewData: false,
+  cruces: Array.isArray(window.ENCUENTROS_CRUCE_MAD) ? window.ENCUENTROS_CRUCE_MAD : [],
+  activeTab: 'calendario', // 'calendario' | 'cruces'
   favorites: loadFavorites(),
   spotlightOnlyFavs: false,
   filters: {
@@ -351,6 +353,83 @@ function downloadMatchIcs(match) {
   a.remove();
   URL.revokeObjectURL(url);
   showToast('Evento descargado para tu calendario.');
+}
+
+function downloadCruceIcs(cruce) {
+  const start = madridLocalToUtcIcs(cruce.date, 0);
+  const end = madridLocalToUtcIcs(cruce.date, 60);
+  if (!start || !end) return;
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+  const partnersText = cruce.partners.map((p) => `${p.school} (${p.team})`).join(' y ');
+  const summary = `Encuentro cruce · ${cruce.teamShort} (${cruce.room})`;
+  const location = `${cruce.venueName} - ${cruce.room}, ${cruce.venueAddress}`;
+  const description = [
+    '47 Olimpiada Marianista (Vitoria-Gasteiz 2026)',
+    `Encuentro cruce · ${cruce.room}`,
+    `Equipo: El Pilar (Madrid) · ${cruce.teamShort}`,
+    `Os juntáis con: ${partnersText}`,
+    `Mapa: ${cruce.mapsUrl}`,
+  ].join('\n');
+
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Club Pilaristas//47 Olimpiada Marianista 2026//ES',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    `UID:pilaristas-olim47-${cruce.id}@clubpilaristas`,
+    `DTSTAMP:${stamp}`,
+    `DTSTART:${start}`,
+    `DTEND:${end}`,
+    `SUMMARY:${icsEscape(summary)}`,
+    `LOCATION:${icsEscape(location)}`,
+    `DESCRIPTION:${icsEscape(description)}`,
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ];
+
+  const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `pilaristas-${cruce.id}.ics`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  showToast('Encuentro cruce descargado para tu calendario.');
+}
+
+async function shareCruce(cruce) {
+  const dayShort = CONFIG.DAY_SHORT[cruce.day] || cruce.day;
+  const partnersText = cruce.partners.map((p) => `• ${p.school} (${p.team})`).join('\n');
+  const text = [
+    `🤝 Encuentro cruce · 47 Olimpiada Marianista`,
+    `${dayShort} ${cruce.time} · ${cruce.room} (Colegio Santa María)`,
+    `Nuestro equipo: ${cruce.teamShort}`,
+    `Os juntáis con:`,
+    partnersText,
+    `📍 ${cruce.mapsUrl}`,
+  ].join('\n');
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: `Encuentro cruce · ${cruce.teamShort}`,
+        text,
+      });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast('Encuentro cruce copiado para WhatsApp.');
+  } catch {
+    showToast('No se pudo copiar automáticamente.');
+  }
 }
 
 async function shareMatch(match) {
@@ -670,18 +749,59 @@ function getMatchesFiltered({ ignoreDay = false } = {}) {
   });
 }
 
+function getCrucesFiltered({ ignoreDay = false } = {}) {
+  const { sports, onlyFavorites, teamId, cat, sex, day } = state.filters;
+  return state.cruces.filter((c) => {
+    if (!sports.has(c.dep)) return false;
+    if (onlyFavorites && !state.favorites.has(c.teamId)) return false;
+    if (teamId !== 'all' && c.teamId !== teamId) return false;
+    if (cat !== 'all' && c.cat !== cat) return false;
+    if (sex !== 'all' && c.sex !== sex) return false;
+    if (!ignoreDay && day !== 'all' && c.day !== day) return false;
+    return true;
+  });
+}
+
 function updateDayCounts() {
   const baseMatches = getMatchesFiltered({ ignoreDay: true });
-  document.getElementById('day-count-all').textContent = `${baseMatches.length} part.`;
+  const baseCruces = getCrucesFiltered({ ignoreDay: true });
+
+  const totalMatches = (state.dataset && Array.isArray(state.dataset.matches)) ? state.dataset.matches.length : 0;
+  document.getElementById('tab-count-calendario').textContent = String(totalMatches + state.cruces.length);
+  document.getElementById('tab-count-cruces').textContent = String(state.cruces.length);
+
+  if (state.activeTab === 'cruces') {
+    document.getElementById('day-count-all').textContent = `${baseCruces.length} cruce${baseCruces.length === 1 ? '' : 's'}`;
+    CONFIG.DAYS.forEach((day) => {
+      const cCount = baseCruces.filter((c) => c.day === day).length;
+      const node = document.getElementById(`day-count-${day}`);
+      if (node) node.textContent = cCount > 0 ? `${cCount}` : '0';
+    });
+    return;
+  }
+
+  const allTotal = baseMatches.length + baseCruces.length;
+  document.getElementById('day-count-all').textContent = `${allTotal} total`;
 
   CONFIG.DAYS.forEach((day) => {
-    const count = baseMatches.filter((m) => m.day === day).length;
+    const mCount = baseMatches.filter((m) => m.day === day).length;
+    const cCount = baseCruces.filter((c) => c.day === day).length;
     const node = document.getElementById(`day-count-${day}`);
-    if (node) node.textContent = count > 0 ? `${count} part.` : '0';
+    if (!node) return;
+    if (mCount > 0 && cCount > 0) node.textContent = `${mCount}p · ${cCount}c`;
+    else if (mCount > 0) node.textContent = `${mCount} part.`;
+    else if (cCount > 0) node.textContent = `${cCount} cruce`;
+    else node.textContent = '0';
   });
 }
 
 function syncFilterControlsUI() {
+  document.querySelectorAll('.view-tab').forEach((btn) => {
+    const active = state.activeTab === btn.dataset.tab;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+
   document.querySelectorAll('.sport-chip').forEach((btn) => {
     const active = state.filters.sports.has(btn.dataset.sport);
     btn.classList.toggle('is-active', active);
@@ -831,22 +951,100 @@ function renderMatchCard(match) {
   return card;
 }
 
+function renderCruceCard(cruce) {
+  const isFav = state.favorites.has(cruce.teamId);
+  const card = el('article', `cruce-card${isFav ? ' is-favorite' : ''}`);
+  card.dataset.sport = cruce.dep;
+
+  const top = el('div', 'match-card-top');
+  const badges = el('div', 'match-badges');
+  badges.append(el('span', 'badge-cruce', 'Encuentro cruce'));
+  badges.append(el('span', 'badge-room', cruce.room));
+
+  const topRight = el('div', 'match-top-right');
+  const timeBox = el('div', 'match-time-box');
+  timeBox.append(el('div', 'match-time', cruce.time));
+  if (cruce.day && CONFIG.DAY_SHORT[cruce.day]) {
+    timeBox.append(el('div', 'match-date-mini', CONFIG.DAY_SHORT[cruce.day]));
+  }
+
+  const starBtn = el('button', `star-btn${isFav ? ' is-fav' : ''}`, isFav ? '★' : '☆');
+  starBtn.type = 'button';
+  starBtn.title = isFav ? 'Quitar equipo de Mis equipos' : 'Guardar equipo en Mis equipos';
+  starBtn.setAttribute('aria-pressed', String(isFav));
+  starBtn.setAttribute('aria-label', starBtn.title);
+  starBtn.addEventListener('click', () =>
+    toggleFavoriteTeam(cruce.teamId, `${cruce.sport} ${cruce.category} ${cruce.sex === 'f' ? 'F' : 'M'}`)
+  );
+
+  topRight.append(timeBox, starBtn);
+  top.append(badges, topRight);
+
+  const body = el('div', 'cruce-body');
+  const oursWrap = el('div', 'cruce-team-ours');
+  oursWrap.append(el('span', 'cruce-kicker', 'Vuestro equipo'));
+  oursWrap.append(el('span', 'cruce-ours-name', `El Pilar · ${cruce.teamShort}`));
+
+  const partnersWrap = el('div', 'cruce-partners');
+  partnersWrap.append(el('span', 'cruce-kicker', 'Os juntáis con'));
+  cruce.partners.forEach((p) => {
+    const row = el('div', 'cruce-partner-row');
+    row.append(el('span', 'cruce-partner-school', p.school));
+    row.append(el('span', 'cruce-partner-team', p.team));
+    partnersWrap.append(row);
+  });
+
+  body.append(oursWrap, partnersWrap);
+
+  const venueRow = el('div', 'match-venue-row');
+  const venueLabel = el('span', 'venue-label');
+  venueLabel.append(makeVenuePinSvg());
+  venueLabel.append(el('span', 'venue-text', `${cruce.venueName} · ${cruce.room}`));
+  venueRow.append(venueLabel);
+
+  const actions = el('div', 'match-actions');
+  const mapsBtn = el('a', 'action-btn action-btn-maps');
+  mapsBtn.href = cruce.mapsUrl;
+  mapsBtn.target = '_blank';
+  mapsBtn.rel = 'noopener noreferrer';
+  mapsBtn.title = `Cómo llegar: ${cruce.venueAddress}`;
+  mapsBtn.append(makeMapsNavSvg(), el('span', '', 'Cómo llegar'));
+
+  const calBtn = el('button', 'action-btn');
+  calBtn.type = 'button';
+  calBtn.title = 'Descargar encuentro cruce para tu calendario';
+  calBtn.append(makeCalendarSvg(), el('span', '', 'Calendario'));
+  calBtn.addEventListener('click', () => downloadCruceIcs(cruce));
+
+  const shareBtn = el('button', 'action-btn');
+  shareBtn.type = 'button';
+  shareBtn.title = 'Compartir encuentro cruce';
+  shareBtn.append(makeShareSvg(), el('span', '', 'Compartir'));
+  shareBtn.addEventListener('click', () => shareCruce(cruce));
+
+  actions.append(mapsBtn, calBtn, shareBtn);
+  card.append(top, body, venueRow, actions);
+  return card;
+}
+
 function renderMatches() {
   const container = document.getElementById('matches-container');
   const summary = document.getElementById('results-summary');
   updateDayCounts();
   syncFilterControlsUI();
 
-  const filtered = getMatchesFiltered();
-  const total = (state.dataset && Array.isArray(state.dataset.matches)) ? state.dataset.matches.length : 0;
+  const isCrucesTab = state.activeTab === 'cruces';
+  const filteredMatches = isCrucesTab ? [] : getMatchesFiltered();
+  const filteredCruces = getCrucesFiltered();
+  const totalMatches = (state.dataset && Array.isArray(state.dataset.matches)) ? state.dataset.matches.length : 0;
 
   if (state.filters.onlyFavorites && state.favorites.size === 0) {
     summary.textContent = 'Aún no tienes equipos favoritos';
     container.replaceChildren();
     const empty = el('div', 'empty-state');
     empty.append(el('h3', '', 'Guarda tus equipos con la estrella ★'));
-    empty.append(el('p', '', 'Pulsa la estrella en cualquier partido o en «Clasificaciones de los 13 equipos» para ver aquí solo los tuyos con un toque.'));
-    const btn = el('button', 'btn-primary', 'Ver todos los partidos');
+    empty.append(el('p', '', 'Pulsa la estrella en cualquier partido, encuentro cruce o en «Clasificaciones de los 13 equipos» para ver aquí solo los tuyos con un toque.'));
+    const btn = el('button', 'btn-primary', 'Ver todo');
     btn.type = 'button';
     btn.addEventListener('click', () => {
       state.filters.onlyFavorites = false;
@@ -862,7 +1060,7 @@ function renderMatches() {
     container.replaceChildren();
     const empty = el('div', 'empty-state');
     empty.append(el('h3', '', 'Selecciona al menos un deporte'));
-    empty.append(el('p', '', 'Puedes marcar Baloncesto, Fútbol 7, Voleibol o combinar los tres a la vez.'));
+    empty.append(el('p', '', 'Puedes marcar Baloncesto, Fútbol 7, Vóley o combinar los tres a la vez.'));
     const btn = el('button', 'btn-primary', 'Mostrar los 3 deportes');
     btn.type = 'button';
     btn.addEventListener('click', () => {
@@ -874,30 +1072,61 @@ function renderMatches() {
     return;
   }
 
-  summary.textContent =
-    filtered.length === total
-      ? `Mostrando ${filtered.length} partidos`
-      : `Mostrando ${filtered.length} de ${total} partidos`;
+  const combined = [
+    ...filteredMatches.map((m) => ({ kind: 'match', data: m, day: m.day, date: m.date || '9999', sortId: m.id })),
+    ...filteredCruces.map((c) => ({ kind: 'cruce', data: c, day: c.day, date: c.date || '9999', sortId: 900000 + Number(c.id.replace(/\D/g, '')) })),
+  ];
+
+  if (isCrucesTab) {
+    summary.textContent =
+      filteredCruces.length === state.cruces.length
+        ? `Mostrando ${filteredCruces.length} encuentros cruce de El Pilar (Madrid)`
+        : `Mostrando ${filteredCruces.length} de ${state.cruces.length} encuentros cruce`;
+  } else {
+    const parts = [];
+    parts.push(`${filteredMatches.length} ${filteredMatches.length === 1 ? 'partido' : 'partidos'}`);
+    if (filteredCruces.length > 0) {
+      parts.push(`${filteredCruces.length} ${filteredCruces.length === 1 ? 'encuentro cruce' : 'encuentros cruce'}`);
+    }
+    const isFiltered = filteredMatches.length !== totalMatches || filteredCruces.length !== state.cruces.length;
+    summary.textContent = `Mostrando ${parts.join(' + ')}${isFiltered ? ' (filtrado)' : ''}`;
+  }
 
   container.replaceChildren();
 
-  if (filtered.length === 0) {
+  if (isCrucesTab) {
+    const note = el('div', 'cruce-note');
+    note.append(
+      document.createTextNode('Todos los '),
+      el('strong', '', 'encuentros cruce'),
+      document.createTextNode(' de El Pilar (Madrid) se celebran en el colegio anfitrión ('),
+      el('strong', '', 'Santa María Ikastetxea - Marianistas'),
+      document.createTextNode(', C/ Luis Heintz, 5) en la clase indicada. También aparecen integrados en el calendario diario.')
+    );
+    container.append(note);
+  }
+
+  if (combined.length === 0) {
     const empty = el('div', 'empty-state');
-    const isKnockoutDay = state.filters.day === '2026-12-29' || state.filters.day === '2026-12-30';
+    const isKnockoutDay = !isCrucesTab && (state.filters.day === '2026-12-29' || state.filters.day === '2026-12-30');
     empty.append(
       el(
         'h3',
         '',
-        isKnockoutDay
+        isCrucesTab
+          ? 'No hay encuentros cruce con estos filtros'
+          : isKnockoutDay
           ? 'Cruces clasificatorios pendientes de publicación'
-          : 'No hay partidos con estos filtros'
+          : 'No hay actividades con estos filtros'
       )
     );
     empty.append(
       el(
         'p',
         '',
-        isKnockoutDay
+        isCrucesTab
+          ? 'Los equipos Juvenil no tienen encuentro cruce en el documento oficial; prueba a seleccionar Alevín, Cadete o limpiar los filtros.'
+          : isKnockoutDay
           ? 'Los partidos de esta jornada dependen de los resultados de la fase de grupos y aparecerán en cuanto se publiquen.'
           : 'Prueba a cambiar el día, seleccionar más deportes o limpiar los filtros.'
       )
@@ -911,24 +1140,35 @@ function renderMatches() {
   }
 
   const grouped = new Map();
-  filtered.forEach((m) => {
-    const key = m.day || 'sin-fecha';
+  combined.forEach((entry) => {
+    const key = entry.day || 'sin-fecha';
     if (!grouped.has(key)) grouped.set(key, []);
-    grouped.get(key).push(m);
+    grouped.get(key).push(entry);
   });
 
   const sortedDays = Array.from(grouped.keys()).sort();
   sortedDays.forEach((dayKey) => {
-    const list = grouped.get(dayKey).sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999') || a.id - b.id);
+    const list = grouped.get(dayKey).sort((a, b) => a.date.localeCompare(b.date) || a.sortId - b.sortId);
     const groupEl = el('div', 'day-group');
 
     const header = el('div', 'day-group-header');
     const titleText = CONFIG.DAY_LABELS[dayKey] || 'Fecha por confirmar';
     header.append(el('h2', 'day-group-title', titleText));
-    header.append(el('span', 'day-group-count', `${list.length} ${list.length === 1 ? 'partido' : 'partidos'}`));
+
+    const mCnt = list.filter((e) => e.kind === 'match').length;
+    const cCnt = list.filter((e) => e.kind === 'cruce').length;
+    let badgeTxt = '';
+    if (isCrucesTab) badgeTxt = `${cCnt} ${cCnt === 1 ? 'cruce' : 'cruces'}`;
+    else if (mCnt > 0 && cCnt > 0) badgeTxt = `${mCnt} part. · ${cCnt} cruce${cCnt === 1 ? '' : 's'}`;
+    else if (mCnt > 0) badgeTxt = `${mCnt} ${mCnt === 1 ? 'partido' : 'partidos'}`;
+    else badgeTxt = `${cCnt} ${cCnt === 1 ? 'cruce' : 'cruces'}`;
+
+    header.append(el('span', 'day-group-count', badgeTxt));
 
     const grid = el('div', 'matches-grid');
-    list.forEach((match) => grid.append(renderMatchCard(match)));
+    list.forEach((entry) => {
+      grid.append(entry.kind === 'cruce' ? renderCruceCard(entry.data) : renderMatchCard(entry.data));
+    });
 
     groupEl.append(header, grid);
     container.append(groupEl);
@@ -1310,6 +1550,14 @@ function refreshAllViews() {
  * EVENTOS E INICIALIZACIÓN
  * ========================================================================= */
 function bindEvents() {
+  // Pestañas principales: Calendario diario | Encuentros cruce
+  document.querySelectorAll('.view-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.activeTab = btn.dataset.tab;
+      renderMatches();
+    });
+  });
+
   // Deportes (selección múltiple)
   document.querySelectorAll('.sport-chip').forEach((btn) => {
     btn.addEventListener('click', () => {
