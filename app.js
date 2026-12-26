@@ -13,10 +13,7 @@ const CONFIG = {
   DATA_URL: './data/partidos.json',
   OFFICIAL_URL:
     'https://olimpiadas.colegiosmarianistas.com/resultados/?vista=seguimiento&olim=47&calendario=vigente&favoritos=MAD',
-  OFFICIAL_SEARCH_INDEX_URL:
-    'https://olimpiadas.colegiosmarianistas.com/wp-content/uploads/olimpiadas-wpcode/016-buscador-datos.php?edicion=47&calendario=vigente',
   SCHOOL_CODE: 'MAD',
-  EDITION: 47,
   DAYS: ['2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30'],
   DAY_LABELS: {
     '2026-12-27': 'Domingo 27 de diciembre',
@@ -35,56 +32,8 @@ const CONFIG = {
     f7: 'Fútbol 7',
     vb: 'Voleibol',
   },
-  CATEGORIES_MAP: {
-    a: 'Alevín',
-    c: 'Cadete',
-    j: 'Juvenil',
-  },
-  GENDER_MAP: {
-    m: 'Masculino',
-    f: 'Femenino',
-  },
-  VENUES_INFO: {
-    Colegio: {
-      name: 'Santa María Ikastetxea - Marianistas',
-      address: 'Calle Luis Heintz, 5, 01008 Vitoria-Gasteiz',
-      mapsUrl:
-        'https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz',
-    },
-    Salburua: {
-      name: 'Centro Cívico Salburua',
-      address: 'Avda. de Bratislava, 2, 01003 Vitoria-Gasteiz',
-      mapsUrl:
-        'https://www.google.com/maps/search/?api=1&query=Centro+Civico+Salburua+Avenida+Bratislava+2+Vitoria-Gasteiz',
-    },
-    Landázuri: {
-      name: 'Polideportivo Landázuri',
-      address: 'Calle Joaquín José Landázuri, 11, 01008 Vitoria-Gasteiz',
-      mapsUrl:
-        'https://www.google.com/maps/search/?api=1&query=Polideportivo+Landazuri+Calle+Joaquin+Jose+Landazuri+11+Vitoria-Gasteiz',
-    },
-    Iparralde: {
-      name: 'Centro Cívico Iparralde',
-      address: 'Plaza Zuberoa, 1, 01002 Vitoria-Gasteiz',
-      mapsUrl:
-        'https://www.google.com/maps/search/?api=1&query=Centro+Civico+Iparralde+Plaza+Zuberoa+1+Vitoria-Gasteiz',
-    },
-    'La Vitoriana': {
-      name: 'Campo de Fútbol de La Vitoriana',
-      address: 'Calle Urkiola Mendatearen, 01010 Vitoria-Gasteiz',
-      mapsUrl:
-        'https://www.google.com/maps/search/?api=1&query=Campo+de+Futbol+La+Vitoriana+Vitoria-Gasteiz',
-    },
-  },
-  CORS_PROXIES: [
-    (url) => `https://corsproxy.io/?${encodeURIComponent(url)}`,
-    (url) => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
-    (url) => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
-  ],
   STORAGE_KEYS: {
-    GH_CONFIG: 'pilaristas_47_gh_config',
     ADMIN_SESSION: 'pilaristas_47_admin_unlocked',
-    CORS_PREVIEW: 'pilaristas_47_cors_preview',
     FAVORITES: 'pilaristas_47_fav_teams',
   },
 };
@@ -94,7 +43,6 @@ const CONFIG = {
  * ========================================================================= */
 const state = {
   dataset: null,
-  isPreviewData: false,
   cruces: Array.isArray(window.ENCUENTROS_CRUCE_MAD) ? window.ENCUENTROS_CRUCE_MAD : [],
   activeTab: 'calendario', // 'calendario' | 'cruces'
   favorites: loadFavorites(),
@@ -171,26 +119,6 @@ function showToast(message) {
   toastTimer = setTimeout(() => {
     toast.hidden = true;
   }, 2400);
-}
-
-function normalizeText(value) {
-  return String(value || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim();
-}
-
-function formatMadridDateTime(dateObj) {
-  return new Intl.DateTimeFormat('es-ES', {
-    timeZone: 'Europe/Madrid',
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  }).format(dateObj);
 }
 
 function isKnockoutPhase(phase) {
@@ -472,23 +400,7 @@ async function shareMatch(match) {
 /* =========================================================================
  * CARGA DE DATOS
  * ========================================================================= */
-async function loadOfficialDataset({ ignorePreview = false } = {}) {
-  if (!ignorePreview) {
-    try {
-      const saved = localStorage.getItem(CONFIG.STORAGE_KEYS.CORS_PREVIEW);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed && Array.isArray(parsed.matches) && parsed.matches.length > 0) {
-          state.dataset = parsed;
-          state.isPreviewData = true;
-          return parsed;
-        }
-      }
-    } catch {
-      localStorage.removeItem(CONFIG.STORAGE_KEYS.CORS_PREVIEW);
-    }
-  }
-
+async function loadOfficialDataset() {
   if (window.location.protocol !== 'file:') {
     try {
       const res = await fetch(`${CONFIG.DATA_URL}?v=${Date.now()}`, { cache: 'no-store' });
@@ -498,7 +410,6 @@ async function loadOfficialDataset({ ignorePreview = false } = {}) {
         throw new Error('Formato de partidos.json no válido');
       }
       state.dataset = data;
-      state.isPreviewData = false;
       return data;
     } catch (err) {
       console.warn('No se pudo cargar data/partidos.json:', err.message);
@@ -507,7 +418,6 @@ async function loadOfficialDataset({ ignorePreview = false } = {}) {
 
   if (window.__PILARISTAS_FALLBACK__ && Array.isArray(window.__PILARISTAS_FALLBACK__.matches)) {
     state.dataset = window.__PILARISTAS_FALLBACK__;
-    state.isPreviewData = false;
     return state.dataset;
   }
 
@@ -524,15 +434,6 @@ function updateTimestamps() {
   document.getElementById('footer-updated-text').textContent = text;
   const adminTs = document.getElementById('admin-updated-text');
   if (adminTs) adminTs.textContent = text;
-
-  const previewBanner = document.getElementById('preview-banner');
-  const previewText = document.getElementById('preview-banner-text');
-  if (state.isPreviewData) {
-    previewBanner.hidden = false;
-    previewText.textContent = `Vista previa local actualizada el ${text} (guardada en este navegador).`;
-  } else {
-    previewBanner.hidden = true;
-  }
 }
 
 function renderSpotlight() {
@@ -1168,216 +1069,8 @@ function resetFilters() {
 }
 
 /* =========================================================================
- * PARSER COMPATIBLE CON scraper.js (para respaldo por proxy CORS en navegador)
+ * PANEL DE ADMINISTRADOR (PIN + acceso directo GitHub Actions)
  * ========================================================================= */
-function extractPhaseLabel(keywords, fallbackGroupLabel, rawMatch) {
-  const candidates = [
-    rawMatch.phase,
-    rawMatch.round,
-    rawMatch.stage,
-    rawMatch.group_label,
-    rawMatch.group,
-    keywords,
-  ]
-    .filter(Boolean)
-    .map(String);
-
-  for (const text of candidates) {
-    const ko = text.match(
-      /(cuartos(?:\s+de\s+final)?|semifinal(?:es)?|gran\s+final|\bfinal\b|octavos(?:\s+de\s+final)?|3[ºoª]\s*y\s*4[ºoª](?:\s+puesto)?|5[ºoª]\s*y\s*6[ºoª](?:\s+puesto)?|7[ºoª]\s*y\s*8[ºoª](?:\s+puesto)?|puesto\s+\d+|consolaci[oó]n|eliminatoria|cruce[s]?|fase\s+final|play-?off)/i
-    );
-    if (ko) {
-      const low = normalizeText(ko[1]);
-      if (low === 'cuartos') return 'Cuartos de final';
-      if (low === 'octavos') return 'Octavos de final';
-      if (low.startsWith('semi')) return 'Semifinal';
-      if (low === 'final' || low === 'gran final') return 'Final';
-      if (low.startsWith('3')) return '3.º y 4.º puesto';
-      if (low.startsWith('5')) return '5.º y 6.º puesto';
-      if (low.startsWith('7')) return '7.º y 8.º puesto';
-      return ko[1].charAt(0).toUpperCase() + ko[1].slice(1);
-    }
-    const gr = text.match(/grupo\s+(?:[uú]nico|[a-z0-9]+)/i);
-    if (gr) return gr[0].replace(/^grupo/i, 'Grupo').replace(/unico/i, 'Único');
-  }
-  if (fallbackGroupLabel) return fallbackGroupLabel;
-  return String(rawMatch.date || '').slice(0, 10) >= '2026-12-29'
-    ? 'Fase eliminatoria / Cruces'
-    : 'Fase de grupos';
-}
-
-function getVenueMeta(place) {
-  const raw = String(place || '').trim();
-  const parts = raw.split(/\s*[·•-]\s*/).map((p) => p.trim()).filter(Boolean);
-  const venueKey = parts[0] || 'Por confirmar';
-  const court = parts.slice(1).join(' · ');
-  const normKey = normalizeText(venueKey);
-  const matched = Object.entries(CONFIG.VENUES_INFO).find(
-    ([k]) => normalizeText(k) === normKey || normKey.includes(normalizeText(k))
-  );
-  if (matched) {
-    return {
-      venueKey: matched[0],
-      venueName: matched[1].name,
-      venueAddress: matched[1].address,
-      court,
-      mapsUrl: matched[1].mapsUrl,
-    };
-  }
-  return {
-    venueKey,
-    venueName: venueKey,
-    venueAddress: 'Vitoria-Gasteiz',
-    court,
-    mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venueKey + ' Vitoria-Gasteiz')}`,
-  };
-}
-
-function parseOfficialHtmlToDataset(html, indexById) {
-  const match = html.match(/<script[^>]*id=["']olwp-portada-data["'][^>]*>([\s\S]*?)<\/script>/i);
-  if (!match || !match[1]) {
-    throw new Error('No se encontró el bloque JSON oficial en la respuesta.');
-  }
-  const raw = JSON.parse(match[1].trim());
-  if (!raw || !Array.isArray(raw.matches) || !Array.isArray(raw.teams)) {
-    throw new Error('Formato inesperado en la web oficial.');
-  }
-
-  const teamGroupMap = new Map();
-  const teams = raw.teams
-    .filter((t) => t.school === CONFIG.SCHOOL_CODE)
-    .map((t) => {
-      const id = `${t.dep}:${t.cat}:${t.sex}`;
-      teamGroupMap.set(id, t.group_label || (t.group ? `Grupo ${t.group}` : ''));
-      return {
-        id,
-        school: t.school,
-        dep: t.dep,
-        sport: CONFIG.SPORTS_MAP[t.dep] || t.dep,
-        cat: t.cat,
-        category: CONFIG.CATEGORIES_MAP[t.cat] || t.cat,
-        sex: t.sex,
-        gender: CONFIG.GENDER_MAP[t.sex] || t.sex,
-        label: t.label,
-        group: t.group || '',
-        groupLabel: t.group_label || '',
-        url: t.url || '',
-      };
-    });
-
-  const madMatches = raw.matches.filter(
-    (m) =>
-      (Array.isArray(m.teams) && m.teams.includes(CONFIG.SCHOOL_CODE)) ||
-      (Array.isArray(m.names) && m.names.some((n) => /el pilar/i.test(String(n))))
-  );
-  if (madMatches.length === 0) {
-    throw new Error('La respuesta oficial no contiene partidos de El Pilar (MAD).');
-  }
-
-  const matches = madMatches
-    .map((m) => {
-      const teamId = `${m.dep}:${m.cat}:${m.sex}`;
-      const indexed = indexById ? indexById.get(Number(m.id)) : null;
-      const phase = extractPhaseLabel(
-        indexed ? `${indexed.keywords} ${indexed.detail}` : '',
-        teamGroupMap.get(teamId) || '',
-        m
-      );
-      const dateStr = String(m.date || '');
-      const day = dateStr.length >= 10 ? dateStr.slice(0, 10) : '';
-      const time = dateStr.length >= 16 ? dateStr.slice(11, 16) : '';
-      const venue = getVenueMeta(m.place);
-      const madIndex = Array.isArray(m.teams) ? m.teams.indexOf(CONFIG.SCHOOL_CODE) : -1;
-      const names = Array.isArray(m.names) ? m.names.map((n) => String(n || 'Por determinar')) : ['Por determinar', 'Por determinar'];
-      const rival = madIndex === 0 ? names[1] : madIndex === 1 ? names[0] : names.join(' – ');
-      const score =
-        Array.isArray(m.score) && m.score.length === 2 && m.score[0] !== null && m.score[1] !== null
-          ? [m.score[0], m.score[1]]
-          : null;
-
-      return {
-        id: Number(m.id),
-        teamId,
-        teams: Array.isArray(m.teams) ? m.teams : [],
-        names,
-        rival,
-        madIndex,
-        dep: m.dep,
-        sport: CONFIG.SPORTS_MAP[m.dep] || m.dep,
-        cat: m.cat,
-        category: CONFIG.CATEGORIES_MAP[m.cat] || m.cat,
-        sex: m.sex,
-        gender: CONFIG.GENDER_MAP[m.sex] || m.sex,
-        teamLabel: m.label || '',
-        phase,
-        date: dateStr,
-        day,
-        time,
-        timeLabel: m.time || (day && time ? `${day.slice(8, 10)}/${day.slice(5, 7)} ${time}` : 'Horario pendiente'),
-        place: m.place || '',
-        venueKey: venue.venueKey,
-        venueName: venue.venueName,
-        venueAddress: venue.venueAddress,
-        court: venue.court,
-        mapsUrl: venue.mapsUrl,
-        status: m.status || (score ? 'final' : 'next'),
-        score,
-        url: m.url || CONFIG.OFFICIAL_URL,
-      };
-    })
-    .sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999') || a.id - b.id);
-
-  const now = new Date();
-  return {
-    edition: Number(raw.edition) || CONFIG.EDITION,
-    schoolCode: CONFIG.SCHOOL_CODE,
-    schoolName: 'Colegio Nuestra Señora del Pilar (Madrid)',
-    clubName: 'Club Pilaristas',
-    sourceUrl: CONFIG.OFFICIAL_URL,
-    lastUpdated: now.toISOString(),
-    lastUpdatedText: formatMadridDateTime(now),
-    schools: Array.isArray(raw.schools) ? raw.schools : [],
-    venues: CONFIG.VENUES_INFO,
-    teams,
-    matches,
-  };
-}
-
-async function fetchViaCorsProxies(targetUrl, onProgress) {
-  let lastError = null;
-  for (let i = 0; i < CONFIG.CORS_PROXIES.length; i++) {
-    const proxied = CONFIG.CORS_PROXIES[i](targetUrl);
-    if (onProgress) {
-      onProgress(`Probando proxy CORS ${i + 1}/${CONFIG.CORS_PROXIES.length}…`);
-    }
-    try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 7000);
-      const res = await fetch(proxied, { signal: controller.signal, cache: 'no-store' });
-      clearTimeout(timer);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const text = await res.text();
-      if (text && text.length > 200) return text;
-    } catch (err) {
-      lastError = err && err.name === 'AbortError' ? new Error('tiempo agotado') : err;
-    }
-  }
-  throw new Error(
-    `Los proxies CORS públicos no están respondiendo (${lastError ? lastError.message : 'sin conexión'}). Configura tu token de GitHub Actions o pulsa "Ejecutar en GitHub (sin token)".`
-  );
-}
-
-/* =========================================================================
- * PANEL DE ADMINISTRADOR (PIN + GitHub Actions workflow_dispatch + CORS)
- * ========================================================================= */
-const DEFAULT_GH_CONFIG = {
-  owner: 'ClubPilaristas',
-  repo: 'olimpiada-pilaristas-2026',
-  branch: 'main',
-  workflow: 'actualizar.yml',
-  token: '',
-};
-
 function setAdminStatus(message, type = 'info') {
   const box = document.getElementById('admin-status-box');
   box.hidden = false;
@@ -1387,35 +1080,8 @@ function setAdminStatus(message, type = 'info') {
   if (type === 'error') box.classList.add('is-error');
 }
 
-function getGhConfig() {
-  try {
-    const raw = localStorage.getItem(CONFIG.STORAGE_KEYS.GH_CONFIG);
-    if (!raw) return { ...DEFAULT_GH_CONFIG };
-    const parsed = JSON.parse(raw);
-    return {
-      owner: String(parsed.owner || DEFAULT_GH_CONFIG.owner).trim(),
-      repo: String(parsed.repo || DEFAULT_GH_CONFIG.repo).trim(),
-      branch: String(parsed.branch || DEFAULT_GH_CONFIG.branch).trim() || 'main',
-      workflow: String(parsed.workflow || DEFAULT_GH_CONFIG.workflow).trim() || 'actualizar.yml',
-      token: String(parsed.token || '').trim(),
-    };
-  } catch {
-    return { ...DEFAULT_GH_CONFIG };
-  }
-}
-
-function populateGhForm() {
-  const cfg = getGhConfig();
-  document.getElementById('gh-owner').value = cfg.owner;
-  document.getElementById('gh-repo').value = cfg.repo;
-  document.getElementById('gh-branch').value = cfg.branch;
-  document.getElementById('gh-workflow').value = cfg.workflow;
-  document.getElementById('gh-token').value = cfg.token;
-}
-
 function openAdminFlow() {
   if (sessionStorage.getItem(CONFIG.STORAGE_KEYS.ADMIN_SESSION) === '1') {
-    populateGhForm();
     updateTimestamps();
     document.getElementById('admin-dialog').showModal();
     return;
@@ -1425,146 +1091,6 @@ function openAdminFlow() {
   document.getElementById('pin-error').hidden = true;
   document.getElementById('pin-dialog').showModal();
   setTimeout(() => pinInput.focus(), 60);
-}
-
-async function triggerGitHubWorkflow(cfg) {
-  const url = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/actions/workflows/${encodeURIComponent(cfg.workflow)}/dispatches`;
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: {
-      Accept: 'application/vnd.github+json',
-      Authorization: `Bearer ${cfg.token}`,
-      'X-GitHub-Api-Version': '2022-11-28',
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ ref: cfg.branch }),
-  });
-
-  if (res.status !== 204) {
-    let detail = `HTTP ${res.status}`;
-    try {
-      const errBody = await res.json();
-      if (errBody && errBody.message) detail = errBody.message;
-    } catch {
-      /* ignore */
-    }
-    throw new Error(`GitHub API rechazó el disparo (${detail}).`);
-  }
-}
-
-async function waitForPublishedUpdate(previousUpdated) {
-  const maxAttempts = 10;
-  for (let i = 1; i <= maxAttempts; i++) {
-    await new Promise((r) => setTimeout(r, 8000));
-    try {
-      const res = await fetch(`${CONFIG.DATA_URL}?v=${Date.now()}`, { cache: 'no-store' });
-      if (res.ok) {
-        const data = await res.json();
-        if (data && data.lastUpdated && data.lastUpdated !== previousUpdated) {
-          localStorage.removeItem(CONFIG.STORAGE_KEYS.CORS_PREVIEW);
-          state.dataset = data;
-          state.isPreviewData = false;
-          refreshAllViews();
-          setAdminStatus(
-            `¡Listo! Datos actualizados en vivo (${data.matches.length} partidos · ${data.lastUpdatedText}).`,
-            'ok'
-          );
-          return true;
-        }
-      }
-    } catch {
-      /* retry */
-    }
-    setAdminStatus(
-      `Actualización ejecutándose en GitHub Actions… comprobando (${i}/${maxAttempts})`,
-      'info'
-    );
-  }
-  setAdminStatus(
-    'El workflow sigue publicando en GitHub Pages (o no hubo cambios en la web oficial). Pulsa "Recargar datos publicados" en unos segundos.',
-    'info'
-  );
-  return false;
-}
-
-async function runCorsProxyUpdate() {
-  setAdminStatus('Consultando la web oficial mediante proxy CORS…', 'info');
-  const html = await fetchViaCorsProxies(CONFIG.OFFICIAL_URL, (msg) => setAdminStatus(msg, 'info'));
-
-  let indexById = new Map();
-  try {
-    const idxText = await fetchViaCorsProxies(CONFIG.OFFICIAL_SEARCH_INDEX_URL);
-    const idxJson = JSON.parse(idxText);
-    const items = idxJson && idxJson.groups && Array.isArray(idxJson.groups.matches) ? idxJson.groups.matches : [];
-    items.forEach((item) => {
-      const idMatch = String(item.url || '').match(/[?&]id=(\d+)/);
-      if (idMatch) {
-        indexById.set(Number(idMatch[1]), {
-          keywords: item.keywords || '',
-          detail: item.detail || '',
-        });
-      }
-    });
-  } catch {
-    indexById = new Map();
-  }
-
-  const nextDataset = parseOfficialHtmlToDataset(html, indexById);
-  state.dataset = nextDataset;
-  state.isPreviewData = true;
-  localStorage.setItem(CONFIG.STORAGE_KEYS.CORS_PREVIEW, JSON.stringify(nextDataset));
-  refreshAllViews();
-  document.getElementById('btn-download-json').hidden = false;
-
-  setAdminStatus(
-    `Actualizado (${nextDataset.matches.length} partidos). Guardado en este navegador. Pulsa "Descargar partidos.json" si quieres subirlo al repositorio.`,
-    'ok'
-  );
-}
-
-async function handlePrimaryUpdate() {
-  const btn = document.getElementById('btn-update-official');
-  const details = document.getElementById('gh-config-details');
-  btn.disabled = true;
-  try {
-    const cfg = getGhConfig();
-    if (!cfg.owner || !cfg.repo || !cfg.token) {
-      if (details) details.open = true;
-      setAdminStatus(
-        'Falta tu token personal de GitHub (Fine-grained PAT). Pégalo abajo y pulsa "Guardar en este navegador", o usa "Ejecutar en GitHub (sin token)".',
-        'error'
-      );
-      return;
-    }
-
-    const previousUpdated = state.dataset ? state.dataset.lastUpdated : '';
-    setAdminStatus('Lanzando actualización automática en GitHub Actions…', 'info');
-    await triggerGitHubWorkflow(cfg);
-    setAdminStatus(
-      `Workflow "${cfg.workflow}" lanzado en ${cfg.owner}/${cfg.repo}. Esperando nuevos datos (~30-60 s)…`,
-      'ok'
-    );
-    await waitForPublishedUpdate(previousUpdated);
-  } catch (err) {
-    setAdminStatus(`No se pudo lanzar la actualización: ${err.message}`, 'error');
-  } finally {
-    btn.disabled = false;
-  }
-}
-
-function downloadCurrentJson() {
-  if (!state.dataset) return;
-  const blob = new Blob([JSON.stringify(state.dataset, null, 2) + '\n'], {
-    type: 'application/json;charset=utf-8',
-  });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'partidos.json';
-  document.body.append(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
 }
 
 function refreshAllViews() {
@@ -1660,12 +1186,6 @@ function bindEvents() {
 
   document.getElementById('reset-filters-btn').addEventListener('click', resetFilters);
 
-  document.getElementById('preview-reset-btn').addEventListener('click', async () => {
-    localStorage.removeItem(CONFIG.STORAGE_KEYS.CORS_PREVIEW);
-    await loadOfficialDataset({ ignorePreview: true });
-    refreshAllViews();
-  });
-
   document.getElementById('admin-trigger-btn').addEventListener('click', openAdminFlow);
 
   document.querySelectorAll('[data-close-dialog]').forEach((btn) => {
@@ -1682,7 +1202,6 @@ function bindEvents() {
     if (String(input.value).trim() === String(CONFIG.ADMIN_PIN)) {
       sessionStorage.setItem(CONFIG.STORAGE_KEYS.ADMIN_SESSION, '1');
       document.getElementById('pin-dialog').close();
-      populateGhForm();
       updateTimestamps();
       document.getElementById('admin-dialog').showModal();
     } else {
@@ -1691,53 +1210,21 @@ function bindEvents() {
     }
   });
 
-  document.getElementById('btn-update-official').addEventListener('click', handlePrimaryUpdate);
-
-  document.getElementById('btn-cors-fallback').addEventListener('click', async () => {
-    const btn = document.getElementById('btn-cors-fallback');
+  document.getElementById('btn-reload-repo').addEventListener('click', async () => {
+    const btn = document.getElementById('btn-reload-repo');
     btn.disabled = true;
     try {
-      await runCorsProxyUpdate();
-    } catch (err) {
-      setAdminStatus(`Error en respaldo CORS: ${err.message}`, 'error');
-    } finally {
-      btn.disabled = false;
-    }
-  });
-
-  document.getElementById('btn-download-json').addEventListener('click', downloadCurrentJson);
-
-  document.getElementById('btn-reload-repo').addEventListener('click', async () => {
-    try {
-      localStorage.removeItem(CONFIG.STORAGE_KEYS.CORS_PREVIEW);
-      await loadOfficialDataset({ ignorePreview: true });
+      await loadOfficialDataset();
       refreshAllViews();
       setAdminStatus(
-        `Datos publicados recargados (${state.dataset.matches.length} partidos · ${state.dataset.lastUpdatedText}).`,
+        `Datos actualizados (${state.dataset.matches.length} partidos · ${state.dataset.lastUpdatedText}).`,
         'ok'
       );
     } catch (err) {
       setAdminStatus(`No se pudo recargar data/partidos.json: ${err.message}`, 'error');
+    } finally {
+      btn.disabled = false;
     }
-  });
-
-  document.getElementById('gh-config-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const cfg = {
-      owner: document.getElementById('gh-owner').value.trim(),
-      repo: document.getElementById('gh-repo').value.trim(),
-      branch: document.getElementById('gh-branch').value.trim() || 'main',
-      workflow: document.getElementById('gh-workflow').value.trim() || 'actualizar.yml',
-      token: document.getElementById('gh-token').value.trim(),
-    };
-    localStorage.setItem(CONFIG.STORAGE_KEYS.GH_CONFIG, JSON.stringify(cfg));
-    setAdminStatus('Configuración de GitHub guardada únicamente en este navegador.', 'ok');
-  });
-
-  document.getElementById('btn-clear-gh').addEventListener('click', () => {
-    localStorage.removeItem(CONFIG.STORAGE_KEYS.GH_CONFIG);
-    populateGhForm();
-    setAdminStatus('Configuración local de GitHub eliminada.', 'info');
   });
 
   document.getElementById('btn-admin-logout').addEventListener('click', () => {
@@ -1831,10 +1318,6 @@ async function init() {
   try {
     await loadOfficialDataset();
     refreshAllViews();
-
-    if (state.isPreviewData) {
-      document.getElementById('btn-download-json').hidden = false;
-    }
 
     const params = new URLSearchParams(window.location.search);
     if (params.get('admin') === '1') {
