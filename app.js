@@ -100,7 +100,7 @@ const state = {
   favorites: loadFavorites(),
   spotlightOnlyFavs: false,
   filters: {
-    sports: new Set(['bc', 'f7', 'vb']), // selección múltiple
+    sport: 'all', // 'all' | 'bc' | 'f7' | 'vb'
     onlyFavorites: false,
     teamId: 'all',
     cat: 'all',
@@ -736,10 +736,10 @@ function populateTeamSelect() {
 
 function getMatchesFiltered({ ignoreDay = false } = {}) {
   const all = (state.dataset && Array.isArray(state.dataset.matches)) ? state.dataset.matches : [];
-  const { sports, onlyFavorites, teamId, cat, sex, day } = state.filters;
+  const { sport, onlyFavorites, teamId, cat, sex, day } = state.filters;
 
   return all.filter((m) => {
-    if (!sports.has(m.dep)) return false;
+    if (sport !== 'all' && m.dep !== sport) return false;
     if (onlyFavorites && !state.favorites.has(m.teamId)) return false;
     if (teamId !== 'all' && m.teamId !== teamId) return false;
     if (cat !== 'all' && m.cat !== cat) return false;
@@ -750,9 +750,9 @@ function getMatchesFiltered({ ignoreDay = false } = {}) {
 }
 
 function getCrucesFiltered({ ignoreDay = false } = {}) {
-  const { sports, onlyFavorites, teamId, cat, sex, day } = state.filters;
+  const { sport, onlyFavorites, teamId, cat, sex, day } = state.filters;
   return state.cruces.filter((c) => {
-    if (!sports.has(c.dep)) return false;
+    if (sport !== 'all' && c.dep !== sport) return false;
     if (onlyFavorites && !state.favorites.has(c.teamId)) return false;
     if (teamId !== 'all' && c.teamId !== teamId) return false;
     if (cat !== 'all' && c.cat !== cat) return false;
@@ -802,12 +802,11 @@ function syncFilterControlsUI() {
     btn.setAttribute('aria-selected', String(active));
   });
 
-  document.querySelectorAll('.sport-chip').forEach((btn) => {
-    const active = state.filters.sports.has(btn.dataset.sport);
+  document.querySelectorAll('[data-sport]').forEach((btn) => {
+    const active = state.filters.sport === btn.dataset.sport;
     btn.classList.toggle('is-active', active);
     btn.setAttribute('aria-pressed', String(active));
   });
-  document.getElementById('sports-all-btn').hidden = state.filters.sports.size === 3;
 
   // Favoritos
   document.getElementById('count-fav').textContent = String(state.favorites.size);
@@ -836,7 +835,7 @@ function syncFilterControlsUI() {
   document.getElementById('team-select').value = state.filters.teamId;
 
   const hasCustomFilter =
-    state.filters.sports.size < 3 ||
+    state.filters.sport !== 'all' ||
     state.filters.onlyFavorites ||
     state.filters.teamId !== 'all' ||
     state.filters.cat !== 'all' ||
@@ -1055,23 +1054,6 @@ function renderMatches() {
     return;
   }
 
-  if (state.filters.sports.size === 0) {
-    summary.textContent = 'Ningún deporte seleccionado';
-    container.replaceChildren();
-    const empty = el('div', 'empty-state');
-    empty.append(el('h3', '', 'Selecciona al menos un deporte'));
-    empty.append(el('p', '', 'Puedes marcar Baloncesto, Fútbol 7, Vóley o combinar los tres a la vez.'));
-    const btn = el('button', 'btn-primary', 'Mostrar los 3 deportes');
-    btn.type = 'button';
-    btn.addEventListener('click', () => {
-      state.filters.sports = new Set(['bc', 'f7', 'vb']);
-      renderMatches();
-    });
-    empty.append(btn);
-    container.append(empty);
-    return;
-  }
-
   const combined = [
     ...filteredMatches.map((m) => ({ kind: 'match', data: m, day: m.day, date: m.date || '9999', sortId: m.id })),
     ...filteredCruces.map((c) => ({ kind: 'cruce', data: c, day: c.day, date: c.date || '9999', sortId: 900000 + Number(c.id.replace(/\D/g, '')) })),
@@ -1176,7 +1158,7 @@ function renderMatches() {
 }
 
 function resetFilters() {
-  state.filters.sports = new Set(['bc', 'f7', 'vb']);
+  state.filters.sport = 'all';
   state.filters.onlyFavorites = false;
   state.filters.teamId = 'all';
   state.filters.cat = 'all';
@@ -1558,33 +1540,25 @@ function bindEvents() {
     });
   });
 
-  // Deportes (selección múltiple)
-  document.querySelectorAll('.sport-chip').forEach((btn) => {
+  // Deportes (Todos + selección específica)
+  document.querySelectorAll('[data-sport]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const dep = btn.dataset.sport;
-      if (state.filters.sports.has(dep)) {
-        state.filters.sports.delete(dep);
+      const selected = btn.dataset.sport;
+      if (selected === 'all' || state.filters.sport === selected) {
+        state.filters.sport = 'all';
       } else {
-        state.filters.sports.add(dep);
+        state.filters.sport = selected;
       }
-      if (state.filters.teamId !== 'all') {
-        const teamDep = state.filters.teamId.split(':')[0];
-        if (!state.filters.sports.has(teamDep)) state.filters.teamId = 'all';
-      }
+      state.filters.teamId = 'all';
       renderMatches();
     });
-  });
-
-  document.getElementById('sports-all-btn').addEventListener('click', () => {
-    state.filters.sports = new Set(['bc', 'f7', 'vb']);
-    renderMatches();
   });
 
   // Mis equipos (favoritos)
   document.getElementById('fav-filter-btn').addEventListener('click', () => {
     state.filters.onlyFavorites = !state.filters.onlyFavorites;
     if (state.filters.onlyFavorites) {
-      state.filters.sports = new Set(['bc', 'f7', 'vb']);
+      state.filters.sport = 'all';
       state.filters.teamId = 'all';
       state.filters.cat = 'all';
       state.filters.sex = 'all';
@@ -1603,7 +1577,7 @@ function bindEvents() {
     state.filters.teamId = val;
     if (val !== 'all') {
       const [dep, cat, sex] = val.split(':');
-      state.filters.sports = new Set([dep]);
+      state.filters.sport = dep;
       state.filters.onlyFavorites = false;
       state.filters.cat = cat;
       state.filters.sex = sex;
