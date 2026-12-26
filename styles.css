@@ -23,6 +23,9 @@
   --f7-bg: #E7F6F1;
   --vb: #A31D36;
   --vb-bg: #FDECEF;
+  --cruce: #0E7490;
+  --cruce-bg: #E6F6FA;
+  --cruce-border: #A8DEEC;
 
   --win-bg: #E6F6ED;
   --win-text: #0C6B3B;
@@ -728,22 +731,114 @@ body {
   flex-shrink: 0;
 }
 
+/* View tabs: Calendario diario | Encuentros cruce */
+.view-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 6px;
+  box-shadow: var(--shadow-sm);
+}
+
+.view-tab {
+  appearance: none;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: 11px;
+  min-height: 46px;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+}
+
+.view-tab:hover {
+  background: var(--ice);
+  color: var(--navy);
+}
+
+.view-tab.is-active {
+  background: var(--navy);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(11, 37, 69, 0.16);
+}
+
+.view-tab[data-tab="cruces"].is-active {
+  background: linear-gradient(135deg, #0B5E75 0%, var(--cruce) 100%);
+}
+
+.view-tab-count {
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: var(--ice);
+  color: var(--text-muted);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.view-tab.is-active .view-tab-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
 /* Filters panel */
 .filters-panel {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 15px 16px;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 13px;
 }
 
-.filters-row-split {
+.filters-row-team {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.mini-chips-sports .mini-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mini-chips-sports .mini-chip.is-active[data-sport="bc"] {
+  background: var(--bc);
+  color: #FFFFFF;
+}
+
+.mini-chips-sports .mini-chip.is-active[data-sport="f7"] {
+  background: var(--f7);
+  color: #FFFFFF;
+}
+
+.mini-chips-sports .mini-chip.is-active[data-sport="vb"] {
+  background: var(--vb);
+  color: #FFFFFF;
+}
+
+.mini-chips-sports .mini-chip.is-active .sport-dot {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.mini-chips-sports .sport-dot {
+  width: 8px;
+  height: 8px;
 }
 
 .filter-group {
@@ -1103,6 +1198,127 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
   gap: 12px;
+}
+
+/* Encuentro cruce card */
+.cruce-card {
+  background: var(--surface);
+  border: 1px solid var(--cruce-border);
+  border-top: 4px solid var(--cruce);
+  border-radius: var(--radius);
+  padding: 13px 14px 12px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.cruce-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.cruce-card.is-favorite {
+  border-color: var(--gold-border);
+  box-shadow: 0 3px 12px rgba(217, 155, 0, 0.12);
+}
+
+.badge-cruce {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--cruce-bg);
+  color: var(--cruce);
+  border: 1px solid var(--cruce-border);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.badge-room {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #0B5E75;
+  background: #F0FAFC;
+  border: 1px solid var(--cruce-border);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.cruce-body {
+  background: #F3FAFC;
+  border: 1px solid #D3EDF4;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cruce-team-ours {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cruce-kicker {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cruce);
+}
+
+.cruce-ours-name {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.cruce-partners {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 7px;
+  border-top: 1px dashed #B9E1EC;
+}
+
+.cruce-partner-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+}
+
+.cruce-partner-school {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.cruce-partner-team {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.cruce-note {
+  background: var(--cruce-bg);
+  border: 1px solid var(--cruce-border);
+  color: #0B5266;
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.83rem;
+  font-weight: 500;
+}
+
+.cruce-note strong {
+  color: #073B49;
 }
 
 /* Match card */
@@ -1824,8 +2040,19 @@ body {
     height: 54px;
   }
 
-  .filters-row-split {
+  .filters-row-team {
     grid-template-columns: 1fr;
+  }
+
+  .fav-filter-chip {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .view-tab {
+    font-size: 0.83rem;
+    padding: 8px 6px;
+    gap: 5px;
   }
 
   .info-summary-hint {
