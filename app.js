@@ -927,11 +927,75 @@ function renderCruceCard(cruce) {
   return card;
 }
 
+function renderBalance() {
+  const strip = document.getElementById('balance-strip');
+  if (!strip) return;
+
+  const allMatches = (state.dataset && Array.isArray(state.dataset.matches)) ? state.dataset.matches : [];
+  if (!allMatches.length) {
+    strip.hidden = true;
+    return;
+  }
+
+  const list = getMatchesFiltered();
+  let wins = 0;
+  let draws = 0;
+  let losses = 0;
+  let pending = 0;
+
+  list.forEach((m) => {
+    const hasScore =
+      Array.isArray(m.score) &&
+      m.score.length === 2 &&
+      m.score[0] !== null &&
+      m.score[1] !== null &&
+      m.score[0] !== '' &&
+      m.score[1] !== '';
+
+    if (m.status === 'final') {
+      if (hasScore && (m.madIndex === 0 || m.madIndex === 1)) {
+        const s0 = Number(m.score[0]);
+        const s1 = Number(m.score[1]);
+        if (Number.isFinite(s0) && Number.isFinite(s1)) {
+          const myScore = m.madIndex === 0 ? s0 : s1;
+          const oppScore = m.madIndex === 0 ? s1 : s0;
+          if (myScore > oppScore) wins++;
+          else if (myScore < oppScore) losses++;
+          else draws++;
+        }
+      }
+    } else {
+      pending++;
+    }
+  });
+
+  document.getElementById('balance-wins').textContent = String(wins);
+  document.getElementById('balance-draws').textContent = String(draws);
+  document.getElementById('balance-losses').textContent = String(losses);
+  document.getElementById('balance-pending').textContent = String(pending);
+
+  const scopeEl = document.getElementById('balance-scope');
+  const { sport, onlyFavorites, teamId, cat, sex, day } = state.filters;
+  if (onlyFavorites) {
+    scopeEl.textContent = `Mis equipos (${state.favorites.size})`;
+  } else if (teamId !== 'all') {
+    const t = (state.dataset.teams || []).find((item) => item.id === teamId);
+    scopeEl.textContent = t ? `${t.sport} ${t.category[0]}${t.sex.toUpperCase()}` : 'Equipo';
+  } else if (sport !== 'all' || cat !== 'all' || sex !== 'all' || day !== 'all') {
+    scopeEl.textContent = 'Según filtros';
+  } else {
+    scopeEl.textContent = `El Pilar (${(state.dataset.teams || []).length || 13} eq.)`;
+  }
+
+  strip.hidden = false;
+}
+
 function renderMatches() {
   const container = document.getElementById('matches-container');
   const summary = document.getElementById('results-summary');
   updateDayCounts();
   syncFilterControlsUI();
+  renderBalance();
 
   const isCrucesTab = state.activeTab === 'cruces';
   const filteredMatches = isCrucesTab ? [] : getMatchesFiltered();
