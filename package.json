@@ -1,0 +1,12 @@
+{
+  "name": "olimpiada-pilaristas-2026",
+  "version": "1.0.0",
+  "description": "Horarios, sedes y resultados de la 47 Olimpiada Marianista (Vitoria-Gasteiz 2026) para el Colegio Nuestra Señora del Pilar de Madrid (Club Pilaristas).",
+  "private": true,
+  "scripts": {
+    "update": "node scraper.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
