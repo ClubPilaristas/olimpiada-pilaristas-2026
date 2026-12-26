@@ -77,12 +77,6 @@
   </header>
 
   <main class="container main-content">
-    <!-- Banner de aviso solo si se está usando una vista previa local del admin -->
-    <div id="preview-banner" class="preview-banner" hidden>
-      <span id="preview-banner-text">Mostrando datos actualizados en este navegador.</span>
-      <button type="button" id="preview-reset-btn" class="preview-reset-btn">Volver a versión oficial</button>
-    </div>
-
     <!-- Bloque superior compacto: En juego / Próxima franja horaria completa -->
     <section id="next-slot-section" class="spotlight-section" aria-label="En juego y próximos partidos" hidden>
       <div class="spotlight-header">
@@ -440,85 +434,44 @@
     </form>
   </dialog>
 
-  <!-- Modal Panel de Administrador -->
-  <dialog id="admin-dialog" class="modal-dialog modal-dialog-wide" aria-labelledby="admin-dialog-title">
+  <!-- Modal Panel de Administrador (simplificado: actualización automática + acceso directo GitHub) -->
+  <dialog id="admin-dialog" class="modal-dialog" aria-labelledby="admin-dialog-title">
     <div class="modal-card">
       <div class="modal-header">
         <div>
           <h2 id="admin-dialog-title">Panel de actualización</h2>
-          <p class="modal-subtitle">Solo visible para administración · Última actualización: <strong id="admin-updated-text">—</strong></p>
+          <p class="modal-subtitle">Última actualización: <strong id="admin-updated-text">—</strong></p>
         </div>
         <button type="button" class="modal-close" data-close-dialog="admin-dialog" aria-label="Cerrar">&times;</button>
       </div>
 
       <div class="admin-primary-box">
-        <button type="button" id="btn-update-official" class="btn-primary btn-lg">
-          <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M21 12a9 9 0 1 1-2.64-6.36M21 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-          <span>Actualizar desde la web oficial</span>
-        </button>
-        <p class="admin-help">
-          Lanza el robot de GitHub Actions para actualizar <code>data/partidos.json</code> en la web pública de todas las familias (requiere guardar tu token abajo una sola vez).
+        <p class="admin-auto-note">
+          <strong>Actualización automática activa:</strong> los partidos, resultados y cruces se actualizan solos cada <strong>15 minutos</strong> (del 26 al 30 de diciembre) desde la web oficial.
         </p>
-        <div id="admin-status-box" class="admin-status" role="status" aria-live="polite" hidden></div>
-      </div>
-
-      <div class="admin-secondary-actions">
         <a
-          class="btn-secondary"
+          class="btn-primary btn-lg"
           href="https://github.com/ClubPilaristas/olimpiada-pilaristas-2026/actions/workflows/actualizar.yml"
           target="_blank"
           rel="noopener noreferrer"
           style="text-decoration:none"
         >
-          Ejecutar en GitHub (sin token) ↗
+          <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36M21 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>Ejecutar actualización en GitHub ↗</span>
         </a>
-        <button type="button" id="btn-reload-repo" class="btn-secondary">
-          Recargar datos publicados
-        </button>
-        <button type="button" id="btn-cors-fallback" class="btn-secondary">
-          Probar respaldo CORS
-        </button>
-        <button type="button" id="btn-download-json" class="btn-secondary" hidden>
-          Descargar partidos.json
-        </button>
+        <p class="admin-help">
+          Úsalo solo si quieres forzar una actualización inmediata: se abre GitHub en el móvil o PC y solo tienes que pulsar <strong>Run workflow</strong> (sin tokens ni plugins).
+        </p>
+        <div id="admin-status-box" class="admin-status" role="status" aria-live="polite" hidden></div>
       </div>
 
-      <details class="admin-config-details" id="gh-config-details">
-        <summary>Configuración de GitHub Actions (guardada solo en tu navegador)</summary>
-        <form id="gh-config-form" class="gh-config-form">
-          <p class="admin-help">
-            Crea un <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Fine-grained PAT en GitHub</a> limitado a <code>olimpiada-pilaristas-2026</code> con permiso <strong>Actions: Read and write</strong>. Se guarda solo en el <code>localStorage</code> de este dispositivo.
-          </p>
-          <div class="gh-grid">
-            <div class="field-group">
-              <label for="gh-owner">Usuario / Organización</label>
-              <input type="text" id="gh-owner" placeholder="ClubPilaristas" value="ClubPilaristas" autocomplete="off">
-            </div>
-            <div class="field-group">
-              <label for="gh-repo">Repositorio</label>
-              <input type="text" id="gh-repo" placeholder="olimpiada-pilaristas-2026" value="olimpiada-pilaristas-2026" autocomplete="off">
-            </div>
-            <div class="field-group">
-              <label for="gh-branch">Rama</label>
-              <input type="text" id="gh-branch" placeholder="main" value="main" autocomplete="off">
-            </div>
-            <div class="field-group">
-              <label for="gh-workflow">Workflow</label>
-              <input type="text" id="gh-workflow" placeholder="actualizar.yml" value="actualizar.yml" autocomplete="off">
-            </div>
-          </div>
-          <div class="field-group">
-            <label for="gh-token">Token personal de GitHub (Fine-grained PAT)</label>
-            <input type="password" id="gh-token" placeholder="github_pat_..." autocomplete="off">
-          </div>
-          <div class="modal-actions">
-            <button type="button" id="btn-clear-gh" class="btn-secondary">Borrar configuración local</button>
-            <button type="submit" class="btn-primary">Guardar en este navegador</button>
-          </div>
-        </form>
-      </details>
+      <div class="admin-secondary-actions">
+        <button type="button" id="btn-reload-repo" class="btn-secondary" style="width:100%">
+          Recargar datos publicados ahora
+        </button>
+      </div>
 
       <div class="modal-footer-row">
         <button type="button" id="btn-admin-logout" class="link-btn">Cerrar sesión de admin</button>
