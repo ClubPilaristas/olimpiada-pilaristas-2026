@@ -1343,30 +1343,41 @@ function parseOfficialHtmlToDataset(html, indexById) {
   };
 }
 
-async function fetchViaCorsProxies(targetUrl) {
+async function fetchViaCorsProxies(targetUrl, onProgress) {
   let lastError = null;
-  for (const buildProxy of CONFIG.CORS_PROXIES) {
-    const proxied = buildProxy(targetUrl);
+  for (let i = 0; i < CONFIG.CORS_PROXIES.length; i++) {
+    const proxied = CONFIG.CORS_PROXIES[i](targetUrl);
+    if (onProgress) {
+      onProgress(`Probando proxy CORS ${i + 1}/${CONFIG.CORS_PROXIES.length}…`);
+    }
     try {
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 16000);
+      const timer = setTimeout(() => controller.abort(), 7000);
       const res = await fetch(proxied, { signal: controller.signal, cache: 'no-store' });
       clearTimeout(timer);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const text = await res.text();
       if (text && text.length > 200) return text;
     } catch (err) {
-      lastError = err;
+      lastError = err && err.name === 'AbortError' ? new Error('tiempo agotado') : err;
     }
   }
   throw new Error(
-    `Ningún proxy CORS respondió (${lastError ? lastError.message : 'sin conexión'}). Usa GitHub Actions para actualizar sin CORS.`
+    `Los proxies CORS públicos no están respondiendo (${lastError ? lastError.message : 'sin conexión'}). Configura tu token de GitHub Actions o pulsa "Ejecutar en GitHub (sin token)".`
   );
 }
 
 /* =========================================================================
  * PANEL DE ADMINISTRADOR (PIN + GitHub Actions workflow_dispatch + CORS)
  * ========================================================================= */
+const DEFAULT_GH_CONFIG = {
+  owner: 'ClubPilaristas',
+  repo: 'olimpiada-pilaristas-2026',
+  branch: 'main',
+  workflow: 'actualizar.yml',
+  token: '',
+};
+
 function setAdminStatus(message, type = 'info') {
   const box = document.getElementById('admin-status-box');
   box.hidden = false;
@@ -1379,17 +1390,17 @@ function setAdminStatus(message, type = 'info') {
 function getGhConfig() {
   try {
     const raw = localStorage.getItem(CONFIG.STORAGE_KEYS.GH_CONFIG);
-    if (!raw) return { owner: '', repo: '', branch: 'main', workflow: 'actualizar.yml', token: '' };
+    if (!raw) return { ...DEFAULT_GH_CONFIG };
     const parsed = JSON.parse(raw);
     return {
-      owner: String(parsed.owner || '').trim(),
-      repo: String(parsed.repo || '').trim(),
-      branch: String(parsed.branch || 'main').trim() || 'main',
-      workflow: String(parsed.workflow || 'actualizar.yml').trim() || 'actualizar.yml',
+      owner: String(parsed.owner || DEFAULT_GH_CONFIG.owner).trim(),
+      repo: String(parsed.repo || DEFAULT_GH_CONFIG.repo).trim(),
+      branch: String(parsed.branch || DEFAULT_GH_CONFIG.branch).trim() || 'main',
+      workflow: String(parsed.workflow || DEFAULT_GH_CONFIG.workflow).trim() || 'actualizar.yml',
       token: String(parsed.token || '').trim(),
     };
   } catch {
-    return { owner: '', repo: '', branch: 'main', workflow: 'actualizar.yml', token: '' };
+    return { ...DEFAULT_GH_CONFIG };
   }
 }
 
@@ -1441,9 +1452,44 @@ async function triggerGitHubWorkflow(cfg) {
   }
 }
 
+async function waitForPublishedUpdate(previousUpdated) {
+  const maxAttempts = 10;
+  for (let i = 1; i <= maxAttempts; i++) {
+    await new Promise((r) => setTimeout(r, 8000));
+    try {
+      const res = await fetch(`${CONFIG.DATA_URL}?v=${Date.now()}`, { cache: 'no-store' });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.lastUpdated && data.lastUpdated !== previousUpdated) {
+          localStorage.removeItem(CONFIG.STORAGE_KEYS.CORS_PREVIEW);
+          state.dataset = data;
+          state.isPreviewData = false;
+          refreshAllViews();
+          setAdminStatus(
+            `¡Listo! Datos actualizados en vivo (${data.matches.length} partidos · ${data.lastUpdatedText}).`,
+            'ok'
+          );
+          return true;
+        }
+      }
+    } catch {
+      /* retry */
+    }
+    setAdminStatus(
+      `Actualización ejecutándose en GitHub Actions… comprobando (${i}/${maxAttempts})`,
+      'info'
+    );
+  }
+  setAdminStatus(
+    'El workflow sigue publicando en GitHub Pages (o no hubo cambios en la web oficial). Pulsa "Recargar datos publicados" en unos segundos.',
+    'info'
+  );
+  return false;
+}
+
 async function runCorsProxyUpdate() {
   setAdminStatus('Consultando la web oficial mediante proxy CORS…', 'info');
-  const html = await fetchViaCorsProxies(CONFIG.OFFICIAL_URL);
+  const html = await fetchViaCorsProxies(CONFIG.OFFICIAL_URL, (msg) => setAdminStatus(msg, 'info'));
 
   let indexById = new Map();
   try {
@@ -1478,28 +1524,29 @@ async function runCorsProxyUpdate() {
 
 async function handlePrimaryUpdate() {
   const btn = document.getElementById('btn-update-official');
+  const details = document.getElementById('gh-config-details');
   btn.disabled = true;
   try {
     const cfg = getGhConfig();
-    if (cfg.owner && cfg.repo && cfg.token) {
-      setAdminStatus('Lanzando actualización automática en GitHub Actions…', 'info');
-      try {
-        await triggerGitHubWorkflow(cfg);
-        setAdminStatus(
-          `Workflow "${cfg.workflow}" lanzado en ${cfg.owner}/${cfg.repo}. En ~30-60 s se actualizará data/partidos.json para todas las familias. Usa "Recargar datos publicados" para comprobarlo.`,
-          'ok'
-        );
-        return;
-      } catch (ghErr) {
-        setAdminStatus(
-          `${ghErr.message} Probando respaldo inmediato por proxy CORS…`,
-          'error'
-        );
-      }
+    if (!cfg.owner || !cfg.repo || !cfg.token) {
+      if (details) details.open = true;
+      setAdminStatus(
+        'Falta tu token personal de GitHub (Fine-grained PAT). Pégalo abajo y pulsa "Guardar en este navegador", o usa "Ejecutar en GitHub (sin token)".',
+        'error'
+      );
+      return;
     }
-    await runCorsProxyUpdate();
+
+    const previousUpdated = state.dataset ? state.dataset.lastUpdated : '';
+    setAdminStatus('Lanzando actualización automática en GitHub Actions…', 'info');
+    await triggerGitHubWorkflow(cfg);
+    setAdminStatus(
+      `Workflow "${cfg.workflow}" lanzado en ${cfg.owner}/${cfg.repo}. Esperando nuevos datos (~30-60 s)…`,
+      'ok'
+    );
+    await waitForPublishedUpdate(previousUpdated);
   } catch (err) {
-    setAdminStatus(`No se pudo actualizar: ${err.message}`, 'error');
+    setAdminStatus(`No se pudo lanzar la actualización: ${err.message}`, 'error');
   } finally {
     btn.disabled = false;
   }
