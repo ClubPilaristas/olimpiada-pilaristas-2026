@@ -392,37 +392,46 @@
           <span>Actualizar desde la web oficial</span>
         </button>
         <p class="admin-help">
-          Si GitHub Actions está configurado abajo, lanza el workflow remoto que actualiza <code>data/partidos.json</code> para todas las familias. Si no, o si falla, usa el proxy CORS como respaldo inmediato.
+          Lanza el robot de GitHub Actions para actualizar <code>data/partidos.json</code> en la web pública de todas las familias (requiere guardar tu token abajo una sola vez).
         </p>
         <div id="admin-status-box" class="admin-status" role="status" aria-live="polite" hidden></div>
       </div>
 
       <div class="admin-secondary-actions">
+        <a
+          class="btn-secondary"
+          href="https://github.com/ClubPilaristas/olimpiada-pilaristas-2026/actions/workflows/actualizar.yml"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="text-decoration:none"
+        >
+          Ejecutar en GitHub (sin token) ↗
+        </a>
+        <button type="button" id="btn-reload-repo" class="btn-secondary">
+          Recargar datos publicados
+        </button>
         <button type="button" id="btn-cors-fallback" class="btn-secondary">
-          Probar respaldo por proxy CORS
+          Probar respaldo CORS
         </button>
         <button type="button" id="btn-download-json" class="btn-secondary" hidden>
           Descargar partidos.json
         </button>
-        <button type="button" id="btn-reload-repo" class="btn-secondary">
-          Recargar datos publicados
-        </button>
       </div>
 
-      <details class="admin-config-details">
+      <details class="admin-config-details" id="gh-config-details">
         <summary>Configuración de GitHub Actions (guardada solo en tu navegador)</summary>
         <form id="gh-config-form" class="gh-config-form">
           <p class="admin-help">
-            El token personal (PAT con permiso <code>actions:write</code> en este repositorio) se almacena únicamente en el <code>localStorage</code> de este dispositivo. Nunca se incluye en el código público.
+            Crea un <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Fine-grained PAT en GitHub</a> limitado a <code>olimpiada-pilaristas-2026</code> con permiso <strong>Actions: Read and write</strong>. Se guarda solo en el <code>localStorage</code> de este dispositivo.
           </p>
           <div class="gh-grid">
             <div class="field-group">
               <label for="gh-owner">Usuario / Organización</label>
-              <input type="text" id="gh-owner" placeholder="ClubPilaristas" autocomplete="off">
+              <input type="text" id="gh-owner" placeholder="ClubPilaristas" value="ClubPilaristas" autocomplete="off">
             </div>
             <div class="field-group">
               <label for="gh-repo">Repositorio</label>
-              <input type="text" id="gh-repo" placeholder="olimpiada-pilaristas-2026" autocomplete="off">
+              <input type="text" id="gh-repo" placeholder="olimpiada-pilaristas-2026" value="olimpiada-pilaristas-2026" autocomplete="off">
             </div>
             <div class="field-group">
               <label for="gh-branch">Rama</label>
