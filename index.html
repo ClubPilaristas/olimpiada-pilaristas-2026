@@ -104,6 +104,32 @@
       <div id="spotlight-track" class="spotlight-track" role="list"></div>
     </section>
 
+    <!-- Tira compacta de balance (se adapta a los filtros activos) -->
+    <section id="balance-strip" class="balance-strip" aria-label="Balance de resultados de El Pilar" hidden>
+      <div class="balance-heading">
+        <span class="balance-title">Balance</span>
+        <span id="balance-scope" class="balance-scope">El Pilar (13 eq.)</span>
+      </div>
+      <div class="balance-stats">
+        <div class="balance-stat is-win" title="Victorias">
+          <span class="balance-val" id="balance-wins">0</span>
+          <span class="balance-lbl">Victorias</span>
+        </div>
+        <div class="balance-stat is-draw" title="Empates">
+          <span class="balance-val" id="balance-draws">0</span>
+          <span class="balance-lbl">Empates</span>
+        </div>
+        <div class="balance-stat is-loss" title="Derrotas">
+          <span class="balance-val" id="balance-losses">0</span>
+          <span class="balance-lbl">Derrotas</span>
+        </div>
+        <div class="balance-stat is-pending" title="Pendientes / en juego">
+          <span class="balance-val" id="balance-pending">0</span>
+          <span class="balance-lbl">Pend.</span>
+        </div>
+      </div>
+    </section>
+
     <!-- Accesos rápidos desplegables: Información de interés + Clasificaciones -->
     <div class="accordions-grid">
       <details class="info-accordion" id="info-accordion">
