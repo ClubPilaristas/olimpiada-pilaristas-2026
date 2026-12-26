@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Horarios, sedes y resultados de la 47 Olimpiada Marianista (Vitoria-Gasteiz 2026) para el Colegio Nuestra Señora del Pilar de Madrid (Club Pilaristas).">
+  <meta name="theme-color" content="#0B2545">
+  <title>Club Pilaristas · 47 Olimpiada Marianista (Vitoria-Gasteiz 2026)</title>
+  <link rel="icon" type="image/png" href="assets/logo-club.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-topbar">
+      <div class="container header-topbar-inner">
+        <span class="topbar-badge">47 Olimpiada Marianista · Vitoria-Gasteiz 2026</span>
+        <span class="topbar-updated" id="header-updated" aria-live="polite">
+          Actualizado: <strong id="last-updated-text">—</strong>
+        </span>
+      </div>
+    </div>
+
+    <div class="header-logos-band">
+      <div class="container header-logos-inner">
+        <div class="brand-crests">
+          <img
+            src="assets/escudo-colegio.jpg"
+            alt="Escudo del Colegio Nuestra Señora del Pilar"
+            class="logo-crest logo-colegio"
+            width="64"
+            height="80"
+          >
+          <span class="logo-divider" aria-hidden="true"></span>
+          <img
+            src="assets/logo-club.png"
+            alt="Escudo del Club Pilaristas"
+            class="logo-crest logo-club"
+            width="68"
+            height="68"
+          >
+        </div>
+
+        <div class="header-title-block">
+          <p class="header-eyebrow">Nuestra Señora del Pilar · Madrid</p>
+          <h1 class="header-title">Club Pilaristas</h1>
+          <p class="header-subtitle">Horarios, sedes y resultados · 27 al 30 dic 2026</p>
+        </div>
+
+        <div class="olimpiada-logo-wrap">
+          <img
+            src="assets/logo-olimpiada.png"
+            alt="47 Olimpiada Marianista - Contigo Sumamos 2026 Vitoria-Gasteiz"
+            class="logo-olimpiada"
+            width="220"
+            height="98"
+          >
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Banner de aviso solo si se está usando una vista previa local del admin -->
+    <div id="preview-banner" class="preview-banner" hidden>
+      <span id="preview-banner-text">Mostrando datos actualizados en este navegador.</span>
+      <button type="button" id="preview-reset-btn" class="preview-reset-btn">Volver a versión oficial</button>
+    </div>
+
+    <!-- Sección desplegable: Información de interés -->
+    <details class="info-accordion" id="info-accordion">
+      <summary class="info-summary">
+        <span class="info-summary-left">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <line x1="12" y1="10" x2="12" y2="16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+            <circle cx="12" cy="7" r="1.2" fill="currentColor"></circle>
+          </svg>
+          <span>Información de interés</span>
+        </span>
+        <span class="info-summary-hint">Sedes, hotel y web oficial</span>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+        </svg>
+      </summary>
+
+      <div class="info-body">
+        <div class="info-cards-grid">
+          <div class="info-card">
+            <span class="info-card-tag">Colegio anfitrión</span>
+            <h3>Santa María Ikastetxea - Marianistas</h3>
+            <p class="info-address">Calle Luis Heintz, 5, 01008 Vitoria-Gasteiz</p>
+            <a
+              class="info-map-link"
+              href="https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Abrir en Google Maps
+              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 5h5v5M19 5l-9 9M17 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </a>
+          </div>
+
+          <div class="info-card info-card-hotel">
+            <span class="info-card-tag">Hotel del colegio</span>
+            <h3>Hotel NH Canciller Ayala Vitoria</h3>
+            <p class="info-address">Calle Ramón y Cajal, 5, 01007 Vitoria-Gasteiz</p>
+            <a
+              class="info-map-link"
+              href="https://www.google.com/maps/search/?api=1&query=Hotel+NH+Canciller+Ayala+Vitoria+Calle+Ramon+y+Cajal+5"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Abrir en Google Maps
+              <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 5h5v5M19 5l-9 9M17 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="info-venues-wrap">
+          <h4 class="info-venues-title">Otras sedes de competición</h4>
+          <ul class="info-venues-list">
+            <li>
+              <a href="https://www.google.com/maps/search/?api=1&query=Centro+Civico+Salburua+Avenida+Bratislava+2+Vitoria-Gasteiz" target="_blank" rel="noopener noreferrer">
+                <strong>Salburua</strong> · Avda. de Bratislava, 2 (Baloncesto)
+              </a>
+            </li>
+            <li>
+              <a href="https://www.google.com/maps/search/?api=1&query=Polideportivo+Landazuri+Calle+Joaquin+Jose+Landazuri+11+Vitoria-Gasteiz" target="_blank" rel="noopener noreferrer">
+                <strong>Landázuri</strong> · C/ Joaquín José Landázuri, 11 (Baloncesto)
+              </a>
+            </li>
+            <li>
+              <a href="https://www.google.com/maps/search/?api=1&query=Campo+de+Futbol+La+Vitoriana+Vitoria-Gasteiz" target="_blank" rel="noopener noreferrer">
+                <strong>La Vitoriana</strong> · C/ Urkiola Mendatearen (Fútbol 7)
+              </a>
+            </li>
+            <li>
+              <a href="https://www.google.com/maps/search/?api=1&query=Centro+Civico+Iparralde+Plaza+Zuberoa+1+Vitoria-Gasteiz" target="_blank" rel="noopener noreferrer">
+                <strong>Iparralde</strong> · Plaza Zuberoa, 1 (Voleibol)
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="info-official-cta">
+          <a
+            id="official-link-btn"
+            class="btn-official"
+            href="https://olimpiadas.colegiosmarianistas.com/resultados/?vista=seguimiento&olim=47&calendario=vigente&favoritos=MAD"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Web oficial de seguimiento · El Pilar (MAD)
+            <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 5h5v5M19 5l-9 9M17 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </details>
+
+    <!-- Panel de Filtros -->
+    <section class="filters-panel" aria-label="Filtros de partidos">
+      <div class="filters-row">
+        <div class="filter-group">
+          <div class="filter-label-row">
+            <span class="filter-label">Deportes <small>(selección múltiple)</small></span>
+            <button type="button" id="sports-all-btn" class="link-btn" hidden>Marcar todos</button>
+          </div>
+          <div class="sport-chips" role="group" aria-label="Filtrar por deporte">
+            <button type="button" class="sport-chip is-active" data-sport="bc" aria-pressed="true">
+              <span class="sport-dot dot-bc" aria-hidden="true"></span>
+              <span>Baloncesto</span>
+              <span class="chip-count" id="count-bc">6</span>
+            </button>
+            <button type="button" class="sport-chip is-active" data-sport="f7" aria-pressed="true">
+              <span class="sport-dot dot-f7" aria-hidden="true"></span>
+              <span>Fútbol 7</span>
+              <span class="chip-count" id="count-f7">4</span>
+            </button>
+            <button type="button" class="sport-chip is-active" data-sport="vb" aria-pressed="true">
+              <span class="sport-dot dot-vb" aria-hidden="true"></span>
+              <span>Voleibol</span>
+              <span class="chip-count" id="count-vb">3</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filters-row filters-row-split">
+        <div class="filter-group">
+          <label class="filter-label" for="team-select">Equipo específico (13 equipos)</label>
+          <select id="team-select" class="filter-select">
+            <option value="all">Todos los equipos de El Pilar (13)</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Categoría y género</span>
+          <div class="mini-chips-row">
+            <div class="mini-chips" role="group" aria-label="Filtrar por categoría">
+              <button type="button" class="mini-chip is-active" data-cat="all" aria-pressed="true">Todas</button>
+              <button type="button" class="mini-chip" data-cat="a" aria-pressed="false">Alevín</button>
+              <button type="button" class="mini-chip" data-cat="c" aria-pressed="false">Cadete</button>
+              <button type="button" class="mini-chip" data-cat="j" aria-pressed="false">Juvenil</button>
+            </div>
+            <div class="mini-chips" role="group" aria-label="Filtrar por género">
+              <button type="button" class="mini-chip is-active" data-sex="all" aria-pressed="true">M/F</button>
+              <button type="button" class="mini-chip" data-sex="m" aria-pressed="false">Masc.</button>
+              <button type="button" class="mini-chip" data-sex="f" aria-pressed="false">Fem.</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="filters-row">
+        <div class="filter-group">
+          <span class="filter-label">Día de competición</span>
+          <div class="day-pills" role="group" aria-label="Filtrar por día">
+            <button type="button" class="day-pill is-active" data-day="all" aria-pressed="true">
+              <span class="day-pill-main">Todos</span>
+              <span class="day-pill-sub" id="day-count-all">—</span>
+            </button>
+            <button type="button" class="day-pill" data-day="2026-12-27" aria-pressed="false">
+              <span class="day-pill-main">Dom 27</span>
+              <span class="day-pill-sub" id="day-count-2026-12-27">0</span>
+            </button>
+            <button type="button" class="day-pill" data-day="2026-12-28" aria-pressed="false">
+              <span class="day-pill-main">Lun 28</span>
+              <span class="day-pill-sub" id="day-count-2026-12-28">0</span>
+            </button>
+            <button type="button" class="day-pill" data-day="2026-12-29" aria-pressed="false">
+              <span class="day-pill-main">Mar 29</span>
+              <span class="day-pill-sub" id="day-count-2026-12-29">0</span>
+            </button>
+            <button type="button" class="day-pill" data-day="2026-12-30" aria-pressed="false">
+              <span class="day-pill-main">Mié 30</span>
+              <span class="day-pill-sub" id="day-count-2026-12-30">0</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-meta-bar">
+        <span id="results-summary" class="results-summary">Cargando partidos…</span>
+        <button type="button" id="reset-filters-btn" class="reset-filters-btn" hidden>Limpiar filtros</button>
+      </div>
+    </section>
+
+    <!-- Lista de Partidos -->
+    <section id="matches-container" class="matches-section" aria-live="polite">
+      <div class="loading-state">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Cargando horarios y resultados…</p>
+      </div>
+    </section>
+
+    <p class="knockout-note">
+      A partir del día 28 los resultados definen los cruces clasificatorios y fases finales. Los nuevos emparejamientos aparecerán aquí en cuanto se actualicen los datos oficiales.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-info">
+        <p class="footer-brand">Club Pilaristas · Colegio Nuestra Señora del Pilar (Madrid)</p>
+        <p class="footer-meta">
+          47 Olimpiada Marianista · Vitoria-Gasteiz 2026 · Última actualización: <strong id="footer-updated-text">—</strong>
+        </p>
+      </div>
+
+      <button
+        type="button"
+        id="admin-trigger-btn"
+        class="admin-trigger"
+        title="Acceso administrador"
+        aria-label="Acceso administrador"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"></rect>
+          <path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Modal PIN de Administrador -->
+  <dialog id="pin-dialog" class="modal-dialog" aria-labelledby="pin-dialog-title">
+    <form id="pin-form" class="modal-card" method="dialog">
+      <div class="modal-header">
+        <h2 id="pin-dialog-title">Acceso administrador</h2>
+        <button type="button" class="modal-close" data-close-dialog="pin-dialog" aria-label="Cerrar">&times;</button>
+      </div>
+      <p class="modal-desc">Introduce el PIN para abrir el panel de actualización de datos oficiales.</p>
+      <div class="field-group">
+        <label for="admin-pin-input">PIN</label>
+        <input
+          type="password"
+          id="admin-pin-input"
+          inputmode="numeric"
+          autocomplete="off"
+          placeholder="••••"
+          maxlength="12"
+          required
+        >
+      </div>
+      <p id="pin-error" class="form-error" role="alert" hidden>PIN incorrecto. Inténtalo de nuevo.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-close-dialog="pin-dialog">Cancelar</button>
+        <button type="submit" class="btn-primary">Entrar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal Panel de Administrador -->
+  <dialog id="admin-dialog" class="modal-dialog modal-dialog-wide" aria-labelledby="admin-dialog-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="admin-dialog-title">Panel de actualización</h2>
+          <p class="modal-subtitle">Solo visible para administración · Última actualización: <strong id="admin-updated-text">—</strong></p>
+        </div>
+        <button type="button" class="modal-close" data-close-dialog="admin-dialog" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <div class="admin-primary-box">
+        <button type="button" id="btn-update-official" class="btn-primary btn-lg">
+          <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36M21 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>Actualizar desde la web oficial</span>
+        </button>
+        <p class="admin-help">
+          Si GitHub Actions está configurado abajo, lanza el workflow remoto que actualiza <code>data/partidos.json</code> para todas las familias. Si no, o si falla, usa el proxy CORS como respaldo inmediato.
+        </p>
+        <div id="admin-status-box" class="admin-status" role="status" aria-live="polite" hidden></div>
+      </div>
+
+      <div class="admin-secondary-actions">
+        <button type="button" id="btn-cors-fallback" class="btn-secondary">
+          Probar respaldo por proxy CORS
+        </button>
+        <button type="button" id="btn-download-json" class="btn-secondary" hidden>
+          Descargar partidos.json
+        </button>
+        <button type="button" id="btn-reload-repo" class="btn-secondary">
+          Recargar datos publicados
+        </button>
+      </div>
+
+      <details class="admin-config-details">
+        <summary>Configuración de GitHub Actions (guardada solo en tu navegador)</summary>
+        <form id="gh-config-form" class="gh-config-form">
+          <p class="admin-help">
+            El token personal (PAT con permiso <code>actions:write</code> en este repositorio) se almacena únicamente en el <code>localStorage</code> de este dispositivo. Nunca se incluye en el código público.
+          </p>
+          <div class="gh-grid">
+            <div class="field-group">
+              <label for="gh-owner">Usuario / Organización</label>
+              <input type="text" id="gh-owner" placeholder="ej. clubpilaristas" autocomplete="off">
+            </div>
+            <div class="field-group">
+              <label for="gh-repo">Repositorio</label>
+              <input type="text" id="gh-repo" placeholder="ej. olimpiada-pilaristas-2026" autocomplete="off">
+            </div>
+            <div class="field-group">
+              <label for="gh-branch">Rama</label>
+              <input type="text" id="gh-branch" placeholder="main" value="main" autocomplete="off">
+            </div>
+            <div class="field-group">
+              <label for="gh-workflow">Workflow</label>
+              <input type="text" id="gh-workflow" placeholder="actualizar.yml" value="actualizar.yml" autocomplete="off">
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="gh-token">Token personal de GitHub (Fine-grained PAT)</label>
+            <input type="password" id="gh-token" placeholder="github_pat_..." autocomplete="off">
+          </div>
+          <div class="modal-actions">
+            <button type="button" id="btn-clear-gh" class="btn-secondary">Borrar configuración local</button>
+            <button type="submit" class="btn-primary">Guardar en este navegador</button>
+          </div>
+        </form>
+      </details>
+
+      <div class="modal-footer-row">
+        <button type="button" id="btn-admin-logout" class="link-btn">Cerrar sesión de admin</button>
+        <button type="button" class="btn-secondary" data-close-dialog="admin-dialog">Cerrar panel</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="data/partidos-fallback.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
