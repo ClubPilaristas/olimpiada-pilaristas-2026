@@ -85,6 +85,7 @@ const CONFIG = {
     GH_CONFIG: 'pilaristas_47_gh_config',
     ADMIN_SESSION: 'pilaristas_47_admin_unlocked',
     CORS_PREVIEW: 'pilaristas_47_cors_preview',
+    FAVORITES: 'pilaristas_47_fav_teams',
   },
 };
 
@@ -94,14 +95,60 @@ const CONFIG = {
 const state = {
   dataset: null,
   isPreviewData: false,
+  favorites: loadFavorites(),
+  spotlightOnlyFavs: false,
   filters: {
     sports: new Set(['bc', 'f7', 'vb']), // selección múltiple
+    onlyFavorites: false,
     teamId: 'all',
     cat: 'all',
     sex: 'all',
     day: 'all',
   },
 };
+
+let toastTimer = null;
+
+/* =========================================================================
+ * FAVORITOS («Mis equipos» en localStorage)
+ * ========================================================================= */
+function loadFavorites() {
+  try {
+    const raw = localStorage.getItem(CONFIG.STORAGE_KEYS.FAVORITES);
+    if (!raw) return new Set();
+    const arr = JSON.parse(raw);
+    return new Set(Array.isArray(arr) ? arr.filter((v) => typeof v === 'string') : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function saveFavorites() {
+  try {
+    localStorage.setItem(CONFIG.STORAGE_KEYS.FAVORITES, JSON.stringify(Array.from(state.favorites)));
+  } catch {
+    /* ignore storage quota errors */
+  }
+}
+
+function toggleFavoriteTeam(teamId, teamLabel) {
+  if (!teamId) return;
+  if (state.favorites.has(teamId)) {
+    state.favorites.delete(teamId);
+    showToast(`Quitado de Mis equipos${teamLabel ? `: ${teamLabel}` : ''}`);
+    if (state.favorites.size === 0) {
+      state.filters.onlyFavorites = false;
+      state.spotlightOnlyFavs = false;
+    }
+  } else {
+    state.favorites.add(teamId);
+    showToast(`Añadido a Mis equipos${teamLabel ? `: ${teamLabel}` : ''}`);
+  }
+  saveFavorites();
+  renderStandings();
+  renderSpotlight();
+  renderMatches();
+}
 
 /* =========================================================================
  * UTILIDADES
@@ -111,6 +158,17 @@ function el(tag, className, text) {
   if (className) node.className = className;
   if (text !== undefined && text !== null) node.textContent = String(text);
   return node;
+}
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.hidden = false;
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.hidden = true;
+  }, 2400);
 }
 
 function normalizeText(value) {
@@ -179,31 +237,163 @@ function getStatusPresentation(match) {
   return { label: 'Pendiente', cls: 'status-pending', scoreText: '' };
 }
 
-function makeVenuePinSvg() {
+function makeSvgIcon(pathDefs, className) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');
   svg.setAttribute('aria-hidden', 'true');
-  svg.classList.add('venue-pin');
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('d', 'M12 21s-7-6.1-7-11.2A7 7 0 0 1 19 9.8C19 14.9 12 21 12 21Z');
-  path.setAttribute('fill', 'none');
-  path.setAttribute('stroke', 'currentColor');
-  path.setAttribute('stroke-width', '2');
-  const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-  circle.setAttribute('cx', '12');
-  circle.setAttribute('cy', '9.8');
-  circle.setAttribute('r', '2.5');
-  circle.setAttribute('fill', 'currentColor');
-  svg.append(path, circle);
+  if (className) svg.classList.add(className);
+  pathDefs.forEach((def) => {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', def.tag);
+    Object.entries(def.attrs).forEach(([k, v]) => node.setAttribute(k, v));
+    svg.append(node);
+  });
   return svg;
+}
+
+function makeVenuePinSvg() {
+  return makeSvgIcon(
+    [
+      { tag: 'path', attrs: { d: 'M12 21s-7-6.1-7-11.2A7 7 0 0 1 19 9.8C19 14.9 12 21 12 21Z', fill: 'none', stroke: 'currentColor', 'stroke-width': '2' } },
+      { tag: 'circle', attrs: { cx: '12', cy: '9.8', r: '2.5', fill: 'currentColor' } },
+    ],
+    'venue-pin'
+  );
+}
+
+function makeCalendarSvg() {
+  return makeSvgIcon([
+    { tag: 'rect', attrs: { x: '3.5', y: '5', width: '17', height: '15.5', rx: '2', fill: 'none', stroke: 'currentColor', 'stroke-width': '2' } },
+    { tag: 'path', attrs: { d: 'M8 3v4M16 3v4M3.5 10h17', fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round' } },
+  ]);
+}
+
+function makeShareSvg() {
+  return makeSvgIcon([
+    { tag: 'circle', attrs: { cx: '18', cy: '5.5', r: '2.5', fill: 'none', stroke: 'currentColor', 'stroke-width': '2' } },
+    { tag: 'circle', attrs: { cx: '6', cy: '12', r: '2.5', fill: 'none', stroke: 'currentColor', 'stroke-width': '2' } },
+    { tag: 'circle', attrs: { cx: '18', cy: '18.5', r: '2.5', fill: 'none', stroke: 'currentColor', 'stroke-width': '2' } },
+    { tag: 'path', attrs: { d: 'M8.2 10.8l7.5-4.1M8.2 13.2l7.5 4.1', fill: 'none', stroke: 'currentColor', 'stroke-width': '2' } },
+  ]);
+}
+
+function makeMapsNavSvg() {
+  return makeSvgIcon([
+    { tag: 'path', attrs: { d: 'M12 21s-6.5-5.8-6.5-10.8a6.5 6.5 0 0 1 13 0C18.5 15.2 12 21 12 21Z', fill: 'none', stroke: 'currentColor', 'stroke-width': '2' } },
+    { tag: 'circle', attrs: { cx: '12', cy: '10.2', r: '2.2', fill: 'currentColor' } },
+  ]);
+}
+
+/* =========================================================================
+ * ACCIONES DE TARJETA: CALENDARIO (.ics) Y COMPARTIR (WhatsApp / nativo)
+ * ========================================================================= */
+function icsEscape(value) {
+  return String(value || '')
+    .replace(/\\/g, '\\\\')
+    .replace(/\r\n|\r|\n/g, '\\n')
+    .replace(/,/g, '\\,')
+    .replace(/;/g, '\\;');
+}
+
+function madridLocalToUtcIcs(dateStr, addMinutes = 0) {
+  // En diciembre en Madrid (CET) el desfase es UTC+1.
+  const m = String(dateStr || '').match(/^(\d{4})-(\d{2})-(\d{2})\s+(\d{2}):(\d{2})/);
+  if (!m) return null;
+  const [, y, mo, d, h, mi] = m;
+  const utcMs = Date.UTC(Number(y), Number(mo) - 1, Number(d), Number(h) - 1, Number(mi) + addMinutes, 0);
+  return new Date(utcMs).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+}
+
+function downloadMatchIcs(match) {
+  const start = madridLocalToUtcIcs(match.date, 0);
+  const end = madridLocalToUtcIcs(match.date, 60);
+  if (!start || !end) {
+    showToast('Este partido aún no tiene horario confirmado.');
+    return;
+  }
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+  const names = Array.isArray(match.names) ? match.names.join(' – ') : `El Pilar vs ${match.rival || ''}`;
+  const summary = `${names} · ${match.sport} ${match.category} ${match.sex === 'f' ? 'Fem.' : 'Masc.'}`;
+  const location = [match.place, match.venueAddress].filter(Boolean).join(' - ');
+  const description = [
+    `47 Olimpiada Marianista (Vitoria-Gasteiz 2026)`,
+    `${match.sport} · ${match.category} · ${match.gender}${match.phase ? ' · ' + match.phase : ''}`,
+    match.mapsUrl ? `Mapa: ${match.mapsUrl}` : '',
+    match.url ? `Ficha oficial: ${match.url}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Club Pilaristas//47 Olimpiada Marianista 2026//ES',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'BEGIN:VEVENT',
+    `UID:pilaristas-olim47-${match.id}@clubpilaristas`,
+    `DTSTAMP:${stamp}`,
+    `DTSTART:${start}`,
+    `DTEND:${end}`,
+    `SUMMARY:${icsEscape(summary)}`,
+    `LOCATION:${icsEscape(location)}`,
+    `DESCRIPTION:${icsEscape(description)}`,
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ];
+
+  const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `pilaristas-${match.dep}-${match.cat}${match.sex}-${match.id}.ics`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  showToast('Evento descargado para tu calendario.');
+}
+
+async function shareMatch(match) {
+  const statusInfo = getStatusPresentation(match);
+  const names = Array.isArray(match.names) ? match.names.join(' – ') : `El Pilar vs ${match.rival}`;
+  const dayShort = CONFIG.DAY_SHORT[match.day] || match.day || '';
+  const scoreLine = statusInfo.scoreText ? `Resultado: ${statusInfo.scoreText} (${statusInfo.label})` : `Estado: ${statusInfo.label}`;
+  const text = [
+    `🏀⚽🏐 47 Olimpiada Marianista · Club Pilaristas`,
+    `${match.sport} · ${match.category} ${match.gender}${match.phase ? ' (' + match.phase + ')' : ''}`,
+    `${names}`,
+    `${dayShort} ${match.time || ''} · ${match.place || match.venueName || ''}`,
+    scoreLine,
+    match.mapsUrl ? `📍 Mapa: ${match.mapsUrl}` : '',
+    match.url ? `🔗 ${match.url}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: `${names} · Club Pilaristas`,
+        text,
+      });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast('Partido copiado. ¡Listo para pegar en WhatsApp!');
+  } catch {
+    showToast('No se pudo copiar automáticamente.');
+  }
 }
 
 /* =========================================================================
  * CARGA DE DATOS
  * ========================================================================= */
 async function loadOfficialDataset({ ignorePreview = false } = {}) {
-  // 1) Si el administrador guardó una vista previa vía proxy CORS en este navegador,
-  //    la mostramos solo si no se pidió recargar explícitamente la versión publicada.
   if (!ignorePreview) {
     try {
       const saved = localStorage.getItem(CONFIG.STORAGE_KEYS.CORS_PREVIEW);
@@ -220,7 +410,6 @@ async function loadOfficialDataset({ ignorePreview = false } = {}) {
     }
   }
 
-  // 2) Carga principal desde data/partidos.json (sin caché del navegador)
   if (window.location.protocol !== 'file:') {
     try {
       const res = await fetch(`${CONFIG.DATA_URL}?v=${Date.now()}`, { cache: 'no-store' });
@@ -237,7 +426,6 @@ async function loadOfficialDataset({ ignorePreview = false } = {}) {
     }
   }
 
-  // 3) Respaldo solo si se abre directamente con doble clic (file://)
   if (window.__PILARISTAS_FALLBACK__ && Array.isArray(window.__PILARISTAS_FALLBACK__.matches)) {
     state.dataset = window.__PILARISTAS_FALLBACK__;
     state.isPreviewData = false;
@@ -248,7 +436,7 @@ async function loadOfficialDataset({ ignorePreview = false } = {}) {
 }
 
 /* =========================================================================
- * RENDERIZADO
+ * RENDERIZADO: CABECERA, SPOTLIGHT, CLASIFICACIONES, FILTROS Y TARJETAS
  * ========================================================================= */
 function updateTimestamps() {
   const text =
@@ -268,6 +456,162 @@ function updateTimestamps() {
   }
 }
 
+function renderSpotlight() {
+  const section = document.getElementById('next-slot-section');
+  const track = document.getElementById('spotlight-track');
+  const titleEl = document.getElementById('spotlight-title');
+  const badgeEl = document.getElementById('spotlight-badge');
+  const pulseEl = document.getElementById('spotlight-pulse');
+  const favToggle = document.getElementById('spotlight-fav-toggle');
+  const favToggleLabel = document.getElementById('spotlight-fav-toggle-label');
+
+  const allMatches = (state.dataset && Array.isArray(state.dataset.matches)) ? state.dataset.matches : [];
+  if (!allMatches.length) {
+    section.hidden = true;
+    return;
+  }
+
+  // Botón rápido para filtrar solo favoritos en la franja superior si existen
+  if (state.favorites.size > 0) {
+    favToggle.hidden = false;
+    favToggle.classList.toggle('is-active', state.spotlightOnlyFavs);
+    favToggle.setAttribute('aria-pressed', String(state.spotlightOnlyFavs));
+    favToggleLabel.textContent = state.spotlightOnlyFavs ? 'Viendo mis equipos' : `Solo mis equipos (${state.favorites.size})`;
+  } else {
+    favToggle.hidden = true;
+    state.spotlightOnlyFavs = false;
+  }
+
+  const pool = state.spotlightOnlyFavs
+    ? allMatches.filter((m) => state.favorites.has(m.teamId))
+    : allMatches;
+
+  const live = pool
+    .filter((m) => m.status === 'live' || m.status === 'scheduled_live' || m.status === 'review')
+    .sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999') || a.id - b.id);
+
+  const upcoming = pool
+    .filter((m) => m.status === 'next' && m.date && m.date.length >= 16)
+    .sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
+
+  // Siempre incluimos la próxima franja horaria completa (sin cortar partidos simultáneos)
+  let nextSlotMatches = [];
+  let nextSlotLabel = '';
+  if (upcoming.length > 0) {
+    const slotKey = upcoming[0].date.slice(0, 16);
+    nextSlotMatches = upcoming.filter((m) => m.date.slice(0, 16) === slotKey);
+    const dayShort = CONFIG.DAY_SHORT[upcoming[0].day] || upcoming[0].day;
+    nextSlotLabel = `${dayShort} · ${upcoming[0].time}`;
+  }
+
+  let items = [];
+  let isLiveMode = false;
+  if (live.length > 0) {
+    isLiveMode = true;
+    const seen = new Set(live.map((m) => m.id));
+    items = [...live, ...nextSlotMatches.filter((m) => !seen.has(m.id))];
+    titleEl.textContent = nextSlotMatches.length > 0 ? 'En juego y siguiente turno' : 'En juego ahora';
+    badgeEl.textContent = `${live.length} en juego${nextSlotMatches.length ? ` · +${nextSlotMatches.length} a las ${upcoming[0].time}` : ''}`;
+  } else if (nextSlotMatches.length > 0) {
+    items = nextSlotMatches;
+    titleEl.textContent = 'Próximos partidos';
+    badgeEl.textContent = `${nextSlotLabel} · ${nextSlotMatches.length} ${nextSlotMatches.length === 1 ? 'partido' : 'partidos'}`;
+  } else {
+    // Torneo terminado o sin pendientes: mostrar los últimos resultados
+    const finals = pool
+      .filter((m) => m.status === 'final' || Array.isArray(m.score))
+      .sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.id - a.id)
+      .slice(0, 4);
+    items = finals;
+    titleEl.textContent = 'Últimos resultados';
+    badgeEl.textContent = `${finals.length} ${finals.length === 1 ? 'partido' : 'partidos'}`;
+  }
+
+  if (!items.length) {
+    section.hidden = true;
+    return;
+  }
+
+  pulseEl.classList.toggle('is-live', isLiveMode);
+  track.replaceChildren();
+
+  items.forEach((m) => {
+    const card = el('article', 'spotlight-card');
+    card.setAttribute('role', 'listitem');
+    card.dataset.sport = m.dep;
+
+    const top = el('div', 'spotlight-card-top');
+    const shortTeam = `${m.sport} · ${m.category} ${m.sex === 'f' ? 'F' : 'M'}`;
+    top.append(el('span', 'spotlight-sport', shortTeam));
+    const isMatchLive = m.status === 'live' || m.status === 'scheduled_live' || m.status === 'review';
+    const timeLabel = isMatchLive ? 'EN JUEGO' : `${CONFIG.DAY_SHORT[m.day] || ''} ${m.time || ''}`.trim();
+    top.append(el('span', 'spotlight-time', timeLabel));
+
+    const names = Array.isArray(m.names) ? m.names.join(' – ') : `El Pilar – ${m.rival}`;
+    const matchup = el('div', 'spotlight-matchup', names);
+
+    const bottom = el('div', 'spotlight-score-line');
+    const venueLink = el('a', 'spotlight-venue', `📍 ${m.place || m.venueName || 'Ver mapa'}`);
+    venueLink.href = m.mapsUrl || '#';
+    venueLink.target = '_blank';
+    venueLink.rel = 'noopener noreferrer';
+    bottom.append(venueLink);
+
+    const st = getStatusPresentation(m);
+    if (st.scoreText) {
+      bottom.append(el('span', 'spotlight-score', st.scoreText));
+    }
+
+    card.append(top, matchup, bottom);
+    track.append(card);
+  });
+
+  section.hidden = false;
+}
+
+function renderStandings() {
+  const container = document.getElementById('standings-list');
+  if (!container) return;
+  container.replaceChildren();
+
+  const teams = (state.dataset && Array.isArray(state.dataset.teams)) ? state.dataset.teams : [];
+  ['bc', 'f7', 'vb'].forEach((dep) => {
+    const groupTeams = teams
+      .filter((t) => t.dep === dep)
+      .sort((a, b) => a.cat.localeCompare(b.cat) || a.sex.localeCompare(b.sex));
+    if (!groupTeams.length) return;
+
+    const block = el('div', 'standings-group-block');
+    const heading = el('h4', 'standings-group-title');
+    heading.append(el('span', `sport-dot dot-${dep}`));
+    heading.append(el('span', '', `${CONFIG.SPORTS_MAP[dep]} (${groupTeams.length})`));
+
+    const list = el('div', 'standings-list');
+    groupTeams.forEach((t) => {
+      const row = el('div', 'standing-item');
+      const isFav = state.favorites.has(t.id);
+      const starBtn = el('button', `star-btn${isFav ? ' is-fav' : ''}`, isFav ? '★' : '☆');
+      starBtn.type = 'button';
+      starBtn.setAttribute('aria-pressed', String(isFav));
+      starBtn.setAttribute('aria-label', isFav ? `Quitar ${t.label} de Mis equipos` : `Añadir ${t.label} a Mis equipos`);
+      starBtn.addEventListener('click', () => toggleFavoriteTeam(t.id, `${t.sport} ${t.category} ${t.sex === 'f' ? 'F' : 'M'}`));
+
+      const link = el('a', 'standing-link', `${t.category} · ${t.gender}`);
+      link.href = t.url || CONFIG.OFFICIAL_URL;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.title = `Abrir clasificación oficial: ${t.label}`;
+
+      const tag = el('span', 'standing-group-tag', t.groupLabel || 'Oficial ›');
+      row.append(starBtn, link, tag);
+      list.append(row);
+    });
+
+    block.append(heading, list);
+    container.append(block);
+  });
+}
+
 function populateTeamSelect() {
   const select = document.getElementById('team-select');
   const previous = state.filters.teamId;
@@ -278,7 +622,6 @@ function populateTeamSelect() {
   allOpt.value = 'all';
   select.append(allOpt);
 
-  // Contadores por deporte
   const counts = { bc: 0, f7: 0, vb: 0 };
   teams.forEach((t) => {
     if (counts[t.dep] !== undefined) counts[t.dep]++;
@@ -288,7 +631,6 @@ function populateTeamSelect() {
     if (badge) badge.textContent = String(n);
   });
 
-  // Agrupamos por deporte
   ['bc', 'f7', 'vb'].forEach((dep) => {
     const groupTeams = teams
       .filter((t) => t.dep === dep)
@@ -315,10 +657,11 @@ function populateTeamSelect() {
 
 function getMatchesFiltered({ ignoreDay = false } = {}) {
   const all = (state.dataset && Array.isArray(state.dataset.matches)) ? state.dataset.matches : [];
-  const { sports, teamId, cat, sex, day } = state.filters;
+  const { sports, onlyFavorites, teamId, cat, sex, day } = state.filters;
 
   return all.filter((m) => {
     if (!sports.has(m.dep)) return false;
+    if (onlyFavorites && !state.favorites.has(m.teamId)) return false;
     if (teamId !== 'all' && m.teamId !== teamId) return false;
     if (cat !== 'all' && m.cat !== cat) return false;
     if (sex !== 'all' && m.sex !== sex) return false;
@@ -339,7 +682,6 @@ function updateDayCounts() {
 }
 
 function syncFilterControlsUI() {
-  // Deportes (múltiple)
   document.querySelectorAll('.sport-chip').forEach((btn) => {
     const active = state.filters.sports.has(btn.dataset.sport);
     btn.classList.toggle('is-active', active);
@@ -347,33 +689,35 @@ function syncFilterControlsUI() {
   });
   document.getElementById('sports-all-btn').hidden = state.filters.sports.size === 3;
 
-  // Categoría
+  // Favoritos
+  document.getElementById('count-fav').textContent = String(state.favorites.size);
+  const favBtn = document.getElementById('fav-filter-btn');
+  favBtn.classList.toggle('is-active', state.filters.onlyFavorites);
+  favBtn.setAttribute('aria-pressed', String(state.filters.onlyFavorites));
+
   document.querySelectorAll('[data-cat]').forEach((btn) => {
     const active = state.filters.cat === btn.dataset.cat;
     btn.classList.toggle('is-active', active);
     btn.setAttribute('aria-pressed', String(active));
   });
 
-  // Género
   document.querySelectorAll('[data-sex]').forEach((btn) => {
     const active = state.filters.sex === btn.dataset.sex;
     btn.classList.toggle('is-active', active);
     btn.setAttribute('aria-pressed', String(active));
   });
 
-  // Día
   document.querySelectorAll('[data-day]').forEach((btn) => {
     const active = state.filters.day === btn.dataset.day;
     btn.classList.toggle('is-active', active);
     btn.setAttribute('aria-pressed', String(active));
   });
 
-  // Select equipo
   document.getElementById('team-select').value = state.filters.teamId;
 
-  // Botón limpiar filtros
   const hasCustomFilter =
     state.filters.sports.size < 3 ||
+    state.filters.onlyFavorites ||
     state.filters.teamId !== 'all' ||
     state.filters.cat !== 'all' ||
     state.filters.sex !== 'all' ||
@@ -382,10 +726,11 @@ function syncFilterControlsUI() {
 }
 
 function renderMatchCard(match) {
-  const card = el('article', 'match-card');
+  const isFav = state.favorites.has(match.teamId);
+  const card = el('article', `match-card${isFav ? ' is-favorite' : ''}`);
   card.dataset.sport = match.dep;
 
-  // Top row: sport + team + phase | time
+  // Top row: sport + team + phase | time + star
   const top = el('div', 'match-card-top');
   const badges = el('div', 'match-badges');
   badges.append(el('span', 'badge-sport', match.sport));
@@ -398,12 +743,24 @@ function renderMatchCard(match) {
     badges.append(el('span', phaseCls, match.phase));
   }
 
+  const topRight = el('div', 'match-top-right');
   const timeBox = el('div', 'match-time-box');
   timeBox.append(el('div', 'match-time', match.time || '—:—'));
   if (match.day && CONFIG.DAY_SHORT[match.day]) {
     timeBox.append(el('div', 'match-date-mini', CONFIG.DAY_SHORT[match.day]));
   }
-  top.append(badges, timeBox);
+
+  const starBtn = el('button', `star-btn${isFav ? ' is-fav' : ''}`, isFav ? '★' : '☆');
+  starBtn.type = 'button';
+  starBtn.title = isFav ? 'Quitar equipo de Mis equipos' : 'Guardar equipo en Mis equipos';
+  starBtn.setAttribute('aria-pressed', String(isFav));
+  starBtn.setAttribute('aria-label', starBtn.title);
+  starBtn.addEventListener('click', () =>
+    toggleFavoriteTeam(match.teamId, `${match.sport} ${match.category} ${match.sex === 'f' ? 'F' : 'M'}`)
+  );
+
+  topRight.append(timeBox, starBtn);
+  top.append(badges, topRight);
 
   // Body: teams & score/status
   const body = el('div', 'match-body');
@@ -426,32 +783,51 @@ function renderMatchCard(match) {
     scoreBox.append(el('div', 'score-value', statusInfo.scoreText));
   }
   scoreBox.append(el('span', `status-pill ${statusInfo.cls}`, statusInfo.label));
-
   body.append(teamsWrap, scoreBox);
 
-  // Footer: venue + Google Maps link + official match link
-  const footer = el('div', 'match-footer');
-  const mapsHref =
-    match.mapsUrl ||
-    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((match.venueName || match.place || '') + ' Vitoria-Gasteiz')}`;
-  const venueLink = el('a', 'venue-link');
-  venueLink.href = mapsHref;
-  venueLink.target = '_blank';
-  venueLink.rel = 'noopener noreferrer';
-  venueLink.title = match.venueAddress ? `Ver mapa: ${match.venueAddress}` : 'Abrir sede en Google Maps';
-  venueLink.append(makeVenuePinSvg());
-  venueLink.append(el('span', 'venue-text', match.place || match.venueName || 'Sede por confirmar'));
-  footer.append(venueLink);
+  // Venue row
+  const venueRow = el('div', 'match-venue-row');
+  const venueLabel = el('span', 'venue-label');
+  venueLabel.append(makeVenuePinSvg());
+  venueLabel.append(el('span', 'venue-text', match.place || match.venueName || 'Sede por confirmar'));
+  venueRow.append(venueLabel);
 
   if (match.url && /^https?:\/\//i.test(match.url)) {
     const offLink = el('a', 'official-mini-link', 'Ficha ›');
     offLink.href = match.url;
     offLink.target = '_blank';
     offLink.rel = 'noopener noreferrer';
-    footer.append(offLink);
+    venueRow.append(offLink);
   }
 
-  card.append(top, body, footer);
+  // Action bar: Cómo llegar | Calendario | Compartir
+  const actions = el('div', 'match-actions');
+  const mapsHref =
+    match.mapsUrl ||
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((match.venueName || match.place || '') + ' Vitoria-Gasteiz')}`;
+
+  const mapsBtn = el('a', 'action-btn action-btn-maps');
+  mapsBtn.href = mapsHref;
+  mapsBtn.target = '_blank';
+  mapsBtn.rel = 'noopener noreferrer';
+  mapsBtn.title = match.venueAddress ? `Cómo llegar: ${match.venueAddress}` : 'Abrir sede en Google Maps';
+  mapsBtn.append(makeMapsNavSvg(), el('span', '', 'Cómo llegar'));
+
+  const calBtn = el('button', 'action-btn');
+  calBtn.type = 'button';
+  calBtn.title = 'Descargar evento para añadir al calendario del móvil';
+  calBtn.append(makeCalendarSvg(), el('span', '', 'Calendario'));
+  calBtn.addEventListener('click', () => downloadMatchIcs(match));
+
+  const shareBtn = el('button', 'action-btn');
+  shareBtn.type = 'button';
+  shareBtn.title = 'Compartir partido por WhatsApp u otra app';
+  shareBtn.append(makeShareSvg(), el('span', '', 'Compartir'));
+  shareBtn.addEventListener('click', () => shareMatch(match));
+
+  actions.append(mapsBtn, calBtn, shareBtn);
+
+  card.append(top, body, venueRow, actions);
   return card;
 }
 
@@ -463,6 +839,23 @@ function renderMatches() {
 
   const filtered = getMatchesFiltered();
   const total = (state.dataset && Array.isArray(state.dataset.matches)) ? state.dataset.matches.length : 0;
+
+  if (state.filters.onlyFavorites && state.favorites.size === 0) {
+    summary.textContent = 'Aún no tienes equipos favoritos';
+    container.replaceChildren();
+    const empty = el('div', 'empty-state');
+    empty.append(el('h3', '', 'Guarda tus equipos con la estrella ★'));
+    empty.append(el('p', '', 'Pulsa la estrella en cualquier partido o en «Clasificaciones de los 13 equipos» para ver aquí solo los tuyos con un toque.'));
+    const btn = el('button', 'btn-primary', 'Ver todos los partidos');
+    btn.type = 'button';
+    btn.addEventListener('click', () => {
+      state.filters.onlyFavorites = false;
+      renderMatches();
+    });
+    empty.append(btn);
+    container.append(empty);
+    return;
+  }
 
   if (state.filters.sports.size === 0) {
     summary.textContent = 'Ningún deporte seleccionado';
@@ -517,7 +910,6 @@ function renderMatches() {
     return;
   }
 
-  // Agrupar por día cuando se ven todos los días; o bloque único si hay día elegido
   const grouped = new Map();
   filtered.forEach((m) => {
     const key = m.day || 'sin-fecha';
@@ -545,6 +937,7 @@ function renderMatches() {
 
 function resetFilters() {
   state.filters.sports = new Set(['bc', 'f7', 'vb']);
+  state.filters.onlyFavorites = false;
   state.filters.teamId = 'all';
   state.filters.cat = 'all';
   state.filters.sex = 'all';
@@ -830,7 +1223,6 @@ async function runCorsProxyUpdate() {
   setAdminStatus('Consultando la web oficial mediante proxy CORS…', 'info');
   const html = await fetchViaCorsProxies(CONFIG.OFFICIAL_URL);
 
-  // Enriquecimiento opcional de fases (si falla, no impide actualizar)
   let indexById = new Map();
   try {
     const idxText = await fetchViaCorsProxies(CONFIG.OFFICIAL_SEARCH_INDEX_URL);
@@ -853,9 +1245,7 @@ async function runCorsProxyUpdate() {
   state.dataset = nextDataset;
   state.isPreviewData = true;
   localStorage.setItem(CONFIG.STORAGE_KEYS.CORS_PREVIEW, JSON.stringify(nextDataset));
-  populateTeamSelect();
-  updateTimestamps();
-  renderMatches();
+  refreshAllViews();
   document.getElementById('btn-download-json').hidden = false;
 
   setAdminStatus(
@@ -908,11 +1298,19 @@ function downloadCurrentJson() {
   URL.revokeObjectURL(url);
 }
 
+function refreshAllViews() {
+  populateTeamSelect();
+  renderStandings();
+  updateTimestamps();
+  renderSpotlight();
+  renderMatches();
+}
+
 /* =========================================================================
  * EVENTOS E INICIALIZACIÓN
  * ========================================================================= */
 function bindEvents() {
-  // Deportes (selección múltiple real: 1, 2 o los 3)
+  // Deportes (selección múltiple)
   document.querySelectorAll('.sport-chip').forEach((btn) => {
     btn.addEventListener('click', () => {
       const dep = btn.dataset.sport;
@@ -921,7 +1319,6 @@ function bindEvents() {
       } else {
         state.filters.sports.add(dep);
       }
-      // Si el equipo específico seleccionado pertenece a un deporte desactivado, resetea teamId
       if (state.filters.teamId !== 'all') {
         const teamDep = state.filters.teamId.split(':')[0];
         if (!state.filters.sports.has(teamDep)) state.filters.teamId = 'all';
@@ -935,13 +1332,31 @@ function bindEvents() {
     renderMatches();
   });
 
-  // Desplegable de equipo exacto
+  // Mis equipos (favoritos)
+  document.getElementById('fav-filter-btn').addEventListener('click', () => {
+    state.filters.onlyFavorites = !state.filters.onlyFavorites;
+    if (state.filters.onlyFavorites) {
+      state.filters.sports = new Set(['bc', 'f7', 'vb']);
+      state.filters.teamId = 'all';
+      state.filters.cat = 'all';
+      state.filters.sex = 'all';
+    }
+    renderMatches();
+  });
+
+  document.getElementById('spotlight-fav-toggle').addEventListener('click', () => {
+    state.spotlightOnlyFavs = !state.spotlightOnlyFavs;
+    renderSpotlight();
+  });
+
+  // Desplegable equipo exacto
   document.getElementById('team-select').addEventListener('change', (e) => {
     const val = e.target.value;
     state.filters.teamId = val;
     if (val !== 'all') {
       const [dep, cat, sex] = val.split(':');
       state.filters.sports = new Set([dep]);
+      state.filters.onlyFavorites = false;
       state.filters.cat = cat;
       state.filters.sex = sex;
     }
@@ -974,22 +1389,16 @@ function bindEvents() {
     });
   });
 
-  // Limpiar filtros
   document.getElementById('reset-filters-btn').addEventListener('click', resetFilters);
 
-  // Volver a versión oficial desde el banner de vista previa
   document.getElementById('preview-reset-btn').addEventListener('click', async () => {
     localStorage.removeItem(CONFIG.STORAGE_KEYS.CORS_PREVIEW);
     await loadOfficialDataset({ ignorePreview: true });
-    populateTeamSelect();
-    updateTimestamps();
-    renderMatches();
+    refreshAllViews();
   });
 
-  // Acceso admin desde el icono del pie de página
   document.getElementById('admin-trigger-btn').addEventListener('click', openAdminFlow);
 
-  // Cerrar modales
   document.querySelectorAll('[data-close-dialog]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const dlg = document.getElementById(btn.dataset.closeDialog);
@@ -997,7 +1406,6 @@ function bindEvents() {
     });
   });
 
-  // Validar PIN
   document.getElementById('pin-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const input = document.getElementById('admin-pin-input');
@@ -1014,7 +1422,6 @@ function bindEvents() {
     }
   });
 
-  // Botones del panel admin
   document.getElementById('btn-update-official').addEventListener('click', handlePrimaryUpdate);
 
   document.getElementById('btn-cors-fallback').addEventListener('click', async () => {
@@ -1035,9 +1442,7 @@ function bindEvents() {
     try {
       localStorage.removeItem(CONFIG.STORAGE_KEYS.CORS_PREVIEW);
       await loadOfficialDataset({ ignorePreview: true });
-      populateTeamSelect();
-      updateTimestamps();
-      renderMatches();
+      refreshAllViews();
       setAdminStatus(
         `Datos publicados recargados (${state.dataset.matches.length} partidos · ${state.dataset.lastUpdatedText}).`,
         'ok'
@@ -1047,7 +1452,6 @@ function bindEvents() {
     }
   });
 
-  // Guardar configuración de GitHub Actions solo en localStorage
   document.getElementById('gh-config-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const cfg = {
@@ -1077,16 +1481,12 @@ async function init() {
   bindEvents();
   try {
     await loadOfficialDataset();
-    populateTeamSelect();
-    updateTimestamps();
-    renderMatches();
+    refreshAllViews();
 
-    // Si hay una vista previa guardada, habilitar el botón de descarga al abrir admin
     if (state.isPreviewData) {
       document.getElementById('btn-download-json').hidden = false;
     }
 
-    // Si el usuario entra con ?admin=1, abrir el flujo de PIN automáticamente
     const params = new URLSearchParams(window.location.search);
     if (params.get('admin') === '1') {
       openAdminFlow();
