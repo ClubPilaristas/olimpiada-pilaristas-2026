@@ -1746,7 +1746,87 @@ function bindEvents() {
   });
 }
 
+/* =========================================================================
+ * PWA: INSTALACIÓN EN MÓVIL (Android/Chrome + guía iPhone Safari) + SERVICE WORKER
+ * ========================================================================= */
+let deferredInstallPrompt = null;
+
+function isRunningStandalone() {
+  return (
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true
+  );
+}
+
+function isIosDevice() {
+  const ua = window.navigator.userAgent || '';
+  return (
+    /iPhone|iPad|iPod/i.test(ua) ||
+    (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1)
+  );
+}
+
+function setupPwaInstall() {
+  // Registrar Service Worker para caché offline con prioridad de red (también en modo app instalada)
+  if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch((err) => {
+        console.warn('Service Worker no registrado:', err.message);
+      });
+    });
+  }
+
+  const btn = document.getElementById('install-app-btn');
+  if (!btn) return;
+
+  // Si ya está instalada como app, ocultar el botón
+  if (isRunningStandalone()) {
+    btn.hidden = true;
+    return;
+  }
+
+  // Mostrar botón discreto para móviles/navegadores cuando no está instalada
+  btn.hidden = false;
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    btn.hidden = false;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    btn.hidden = true;
+    const dlg = document.getElementById('install-dialog');
+    if (dlg && dlg.open) dlg.close();
+    showToast('¡App NS Pilar - 47 OM instalada!');
+  });
+
+  btn.addEventListener('click', async () => {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      try {
+        const result = await deferredInstallPrompt.userChoice;
+        if (result && result.outcome === 'accepted') {
+          btn.hidden = true;
+        }
+      } finally {
+        deferredInstallPrompt = null;
+      }
+      return;
+    }
+
+    const iosGuide = document.getElementById('install-guide-ios');
+    const genericGuide = document.getElementById('install-guide-generic');
+    const ios = isIosDevice();
+    iosGuide.hidden = !ios;
+    genericGuide.hidden = ios;
+    document.getElementById('install-dialog').showModal();
+  });
+}
+
 async function init() {
+  setupPwaInstall();
   bindEvents();
   try {
     await loadOfficialDataset();
