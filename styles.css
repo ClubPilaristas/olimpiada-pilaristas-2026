@@ -2073,37 +2073,21 @@ body {
   border-color: #F2B5B5;
 }
 
+.admin-auto-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--navy);
+  line-height: 1.45;
+  background: #E8F6EE;
+  border: 1px solid #A7DFBF;
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+
 .admin-secondary-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-
-.admin-config-details {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  background: #FAFBFD;
-}
-
-.admin-config-details summary {
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--navy);
-  cursor: pointer;
-}
-
-.gh-config-form {
-  margin-top: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.gh-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
 }
 
 .modal-footer-row {
