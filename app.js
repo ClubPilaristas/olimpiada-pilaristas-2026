@@ -812,12 +812,23 @@ function renderMatchCard(match) {
   venueLabel.append(el('span', 'venue-text', match.place || match.venueName || 'Sede por confirmar'));
   venueRow.append(venueLabel);
 
+  const venueLinks = el('div', 'venue-links-group');
+  if (match.venueKey === 'Colegio' || /^colegio/i.test(String(match.place || ''))) {
+    const mapBtn = el('button', 'mini-map-btn', 'Plano ›');
+    mapBtn.type = 'button';
+    mapBtn.title = 'Ver plano de las instalaciones del colegio';
+    mapBtn.addEventListener('click', openSchoolMap);
+    venueLinks.append(mapBtn);
+  }
   if (match.url && /^https?:\/\//i.test(match.url)) {
     const offLink = el('a', 'official-mini-link', 'Ficha ›');
     offLink.href = match.url;
     offLink.target = '_blank';
     offLink.rel = 'noopener noreferrer';
-    venueRow.append(offLink);
+    venueLinks.append(offLink);
+  }
+  if (venueLinks.childElementCount > 0) {
+    venueRow.append(venueLinks);
   }
 
   // Action bar: Cómo llegar | Calendario | Compartir
@@ -901,6 +912,11 @@ function renderCruceCard(cruce) {
   venueLabel.append(makeVenuePinSvg());
   venueLabel.append(el('span', 'venue-text', `${cruce.venueName} · ${cruce.room}`));
   venueRow.append(venueLabel);
+  const cruceMapBtn = el('button', 'mini-map-btn', 'Plano ›');
+  cruceMapBtn.type = 'button';
+  cruceMapBtn.title = 'Ver plano de las instalaciones del colegio';
+  cruceMapBtn.addEventListener('click', openSchoolMap);
+  venueRow.append(cruceMapBtn);
 
   const actions = el('div', 'match-actions');
   const mapsBtn = el('a', 'action-btn action-btn-maps');
@@ -1423,9 +1439,28 @@ function setupShareApp() {
   }
 }
 
+function openSchoolMap() {
+  const dlg = document.getElementById('map-dialog');
+  if (dlg && !dlg.open) dlg.showModal();
+}
+
+function setupSchoolMap() {
+  const dlg = document.getElementById('map-dialog');
+  document.querySelectorAll('[data-open-school-map]').forEach((btn) => {
+    btn.addEventListener('click', openSchoolMap);
+  });
+  if (dlg) {
+    // Cerrar al tocar fuera de la tarjeta
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) dlg.close();
+    });
+  }
+}
+
 async function init() {
   setupPwaInstall();
   setupShareApp();
+  setupSchoolMap();
   bindEvents();
   try {
     await loadOfficialDataset();
