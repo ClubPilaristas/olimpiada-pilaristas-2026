@@ -155,17 +155,36 @@
               <span class="info-card-tag">Colegio anfitrión</span>
               <h3>Santa María Ikastetxea - Marianistas</h3>
               <p class="info-address">Calle Luis Heintz, 5, 01008 Vitoria-Gasteiz</p>
-              <a
-                class="info-map-link"
-                href="https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz"
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
+                class="school-map-preview"
+                data-open-school-map
+                aria-label="Ampliar plano de las instalaciones del colegio"
               >
-                Abrir en Google Maps
-                <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M14 5h5v5M19 5l-9 9M17 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                </svg>
-              </a>
+                <img
+                  src="assets/plano-colegio.jpg"
+                  alt="Plano de las instalaciones del Colegio Santa María Marianistas"
+                  class="school-map-thumb"
+                  loading="lazy"
+                >
+                <span class="school-map-cta">Ver plano de instalaciones</span>
+              </button>
+              <div class="info-card-links">
+                <a
+                  class="info-map-link"
+                  href="https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Abrir en Google Maps
+                  <svg class="icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M14 5h5v5M19 5l-9 9M17 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  </svg>
+                </a>
+                <button type="button" class="info-map-link info-map-btn" data-open-school-map>
+                  Ampliar plano ↗
+                </button>
+              </div>
             </div>
 
             <div class="info-card info-card-hotel">
@@ -600,6 +619,36 @@
           <button type="button" id="btn-share-native" class="btn-primary">Compartir…</button>
           <button type="button" id="btn-copy-app-link" class="btn-secondary">Copiar enlace</button>
         </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal Plano de las instalaciones del colegio -->
+  <dialog id="map-dialog" class="modal-dialog modal-dialog-map" aria-labelledby="map-dialog-title">
+    <div class="modal-card map-modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="map-dialog-title">Plano del colegio</h2>
+          <p class="modal-subtitle">Santa María Marianistas · Vitoria-Gasteiz (Polideportivo, Frontón, Fútbol 7, Cobertizo, Fan Zone, Comedor)</p>
+        </div>
+        <button type="button" class="modal-close" data-close-dialog="map-dialog" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <div class="map-modal-body">
+        <a href="assets/plano-colegio.jpg" target="_blank" rel="noopener noreferrer" title="Abrir imagen a pantalla completa">
+          <img
+            src="assets/plano-colegio.jpg"
+            alt="Plano de las instalaciones del Colegio Santa María Marianistas"
+            class="map-full-img"
+          >
+        </a>
+      </div>
+
+      <div class="modal-actions map-modal-actions">
+        <a href="assets/plano-colegio.jpg" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          Abrir imagen completa (zoom) ↗
+        </a>
+        <button type="button" class="btn-primary" data-close-dialog="map-dialog">Cerrar</button>
       </div>
     </div>
   </dialog>
