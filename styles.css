@@ -97,6 +97,13 @@ body {
   letter-spacing: 0.02em;
 }
 
+.topbar-right {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
 .topbar-updated {
   color: rgba(255, 255, 255, 0.88);
   font-weight: 500;
@@ -105,6 +112,94 @@ body {
 .topbar-updated strong {
   color: #FFFFFF;
   font-weight: 700;
+}
+
+.install-app-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.install-app-btn[hidden] {
+  display: none;
+}
+
+.install-app-btn:hover {
+  background: var(--sky);
+  border-color: var(--sky);
+}
+
+.install-app-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.install-dialog-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.install-preview-icon {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+  background: #FFFFFF;
+}
+
+.install-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.install-steps[hidden] {
+  display: none;
+}
+
+.install-step {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  background: var(--ice);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.install-step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.install-step p {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  color: var(--text);
+  line-height: 1.4;
 }
 
 .header-logos-band {
