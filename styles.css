@@ -1162,14 +1162,14 @@ body {
   gap: 12px;
 }
 
-/* Encuentro cruce card */
+/* Encuentro cruce card (diferenciada visualmente de los partidos) */
 .cruce-card {
-  background: var(--surface);
-  border: 1px solid var(--cruce-border);
-  border-top: 4px solid var(--cruce);
+  background: linear-gradient(180deg, #DCF2F7 0%, #EAF8FB 100%);
+  border: 1.5px solid #6BC0D4;
+  border-top: 5px solid #0B6E87;
   border-radius: var(--radius);
   padding: 13px 14px 12px;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 4px 14px rgba(14, 116, 144, 0.14);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1177,41 +1177,42 @@ body {
 }
 
 .cruce-card:hover {
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 8px 22px rgba(14, 116, 144, 0.22);
 }
 
 .cruce-card.is-favorite {
-  border-color: var(--gold-border);
-  box-shadow: 0 3px 12px rgba(217, 155, 0, 0.12);
+  border-color: var(--gold);
+  box-shadow: 0 4px 16px rgba(217, 155, 0, 0.22);
 }
 
 .badge-cruce {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 9px;
+  padding: 3px 10px;
   border-radius: 999px;
-  background: var(--cruce-bg);
-  color: var(--cruce);
-  border: 1px solid var(--cruce-border);
+  background: #0B6E87;
+  color: #FFFFFF;
+  border: 1px solid #09596E;
   font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
 .badge-room {
   font-size: 0.72rem;
   font-weight: 800;
-  color: #0B5E75;
-  background: #F0FAFC;
-  border: 1px solid var(--cruce-border);
+  color: #074C5E;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #7CC7D9;
   padding: 2px 8px;
   border-radius: 999px;
 }
 
 .cruce-body {
-  background: #F3FAFC;
-  border: 1px solid #D3EDF4;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid #A2D8E5;
   border-radius: var(--radius-sm);
   padding: 10px 12px;
   display: flex;
@@ -1232,13 +1233,13 @@ body {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--cruce);
+  color: #0B6E87;
 }
 
 .cruce-ours-name {
   font-size: 0.92rem;
   font-weight: 800;
-  color: var(--navy);
+  color: #073B49;
 }
 
 .cruce-partners {
@@ -1246,7 +1247,7 @@ body {
   flex-direction: column;
   gap: 4px;
   padding-top: 7px;
-  border-top: 1px dashed #B9E1EC;
+  border-top: 1px dashed #82C9DA;
 }
 
 .cruce-partner-row {
@@ -1259,20 +1260,64 @@ body {
 
 .cruce-partner-school {
   font-weight: 700;
-  color: var(--navy);
+  color: #073B49;
 }
 
 .cruce-partner-team {
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--text-muted);
+  color: #2B5E6D;
   white-space: nowrap;
 }
 
+.cruce-card .match-time {
+  color: #073B49;
+}
+
+.cruce-card .match-date-mini {
+  color: #2B5E6D;
+}
+
+.cruce-card .venue-label {
+  color: #0F4D5E;
+}
+
+.cruce-card .venue-pin {
+  color: #0B6E87;
+}
+
+.cruce-card .match-actions {
+  border-top-color: rgba(11, 110, 135, 0.22);
+}
+
+.cruce-card .action-btn {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: #96CFDE;
+  color: #074C5E;
+}
+
+.cruce-card .action-btn:hover {
+  background: #FFFFFF;
+  border-color: #0B6E87;
+  color: #073B49;
+}
+
+.cruce-card .action-btn-maps {
+  background: #0B6E87;
+  border-color: #09596E;
+  color: #FFFFFF;
+}
+
+.cruce-card .action-btn-maps:hover {
+  background: #084E60;
+  border-color: #084E60;
+  color: #FFFFFF;
+}
+
 .cruce-note {
-  background: var(--cruce-bg);
-  border: 1px solid var(--cruce-border);
-  color: #0B5266;
+  background: #E0F4F8;
+  border: 1px solid #7CC7D9;
+  color: #074C5E;
   border-radius: var(--radius-sm);
   padding: 10px 14px;
   font-size: 0.83rem;
@@ -1280,7 +1325,7 @@ body {
 }
 
 .cruce-note strong {
-  color: #073B49;
+  color: #053340;
 }
 
 /* Match card */
