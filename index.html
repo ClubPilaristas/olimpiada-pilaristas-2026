@@ -27,12 +27,23 @@
           <span class="topbar-updated" id="header-updated" aria-live="polite">
             Actualizado: <strong id="last-updated-text">—</strong>
           </span>
-          <button type="button" id="install-app-btn" class="install-app-btn" hidden>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 3v12m0 0-4-4m4 4 4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
-            </svg>
-            <span>Instalar app</span>
-          </button>
+          <div class="topbar-actions">
+            <button type="button" id="share-app-btn" class="install-app-btn share-app-btn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="18" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                <circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                <circle cx="18" cy="18.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+                <path d="M8.2 10.8l7.5-4.1M8.2 13.2l7.5 4.1" fill="none" stroke="currentColor" stroke-width="2"></path>
+              </svg>
+              <span>Compartir</span>
+            </button>
+            <button type="button" id="install-app-btn" class="install-app-btn" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12m0 0-4-4m4 4 4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              <span>Instalar app</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -522,6 +533,47 @@
 
       <div class="modal-actions">
         <button type="button" class="btn-primary" data-close-dialog="install-dialog">Entendido</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal Compartir app (QR + WhatsApp + copiar enlace) -->
+  <dialog id="share-app-dialog" class="modal-dialog" aria-labelledby="share-app-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="share-app-title">Compartir NS Pilar - 47 OM</h2>
+          <p class="modal-subtitle">Envíala a familias y entrenadores</p>
+        </div>
+        <button type="button" class="modal-close" data-close-dialog="share-app-dialog" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <div class="qr-box">
+        <img
+          src="assets/qr-app.png"
+          alt="Código QR para abrir la app NS Pilar - 47 OM"
+          class="qr-image"
+          width="196"
+          height="196"
+        >
+        <p class="qr-caption">Escanea con la cámara del móvil para abrir la app</p>
+        <code class="qr-url">clubpilaristas.github.io/olimpiada-pilaristas-2026</code>
+      </div>
+
+      <div class="share-app-actions">
+        <a
+          id="share-whatsapp-link"
+          class="btn-whatsapp"
+          href="https://wa.me/?text=Horarios%2C%20sedes%2C%20encuentros%20cruce%20y%20resultados%20de%20El%20Pilar%20en%20la%2047%20Olimpiada%20Marianista%20(Vitoria-Gasteiz%202026)%3A%20https%3A%2F%2Fclubpilaristas.github.io%2Folimpiada-pilaristas-2026%2F"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Enviar por WhatsApp
+        </a>
+        <div class="share-secondary-row">
+          <button type="button" id="btn-share-native" class="btn-primary">Compartir…</button>
+          <button type="button" id="btn-copy-app-link" class="btn-secondary">Copiar enlace</button>
+        </div>
       </div>
     </div>
   </dialog>
