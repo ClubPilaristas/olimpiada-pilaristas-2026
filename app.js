@@ -1312,8 +1312,56 @@ function setupPwaInstall() {
   });
 }
 
+const APP_PUBLIC_URL = 'https://clubpilaristas.github.io/olimpiada-pilaristas-2026/';
+const APP_SHARE_TEXT =
+  'Horarios, sedes, encuentros cruce y resultados de El Pilar (Club Pilaristas) en la 47 Olimpiada Marianista (Vitoria-Gasteiz 2026):';
+
+function setupShareApp() {
+  const openBtn = document.getElementById('share-app-btn');
+  const dialog = document.getElementById('share-app-dialog');
+  const copyBtn = document.getElementById('btn-copy-app-link');
+  const nativeBtn = document.getElementById('btn-share-native');
+  if (!openBtn || !dialog) return;
+
+  openBtn.addEventListener('click', () => {
+    dialog.showModal();
+  });
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(APP_PUBLIC_URL);
+        showToast('Enlace copiado. ¡Listo para pegar en WhatsApp!');
+      } catch {
+        showToast(APP_PUBLIC_URL);
+      }
+    });
+  }
+
+  if (nativeBtn) {
+    if (!navigator.share) {
+      nativeBtn.hidden = true;
+      nativeBtn.parentElement.style.gridTemplateColumns = '1fr';
+    }
+    nativeBtn.addEventListener('click', async () => {
+      try {
+        await navigator.share({
+          title: 'NS Pilar - 47 Olimpiada Marianista',
+          text: APP_SHARE_TEXT,
+          url: APP_PUBLIC_URL,
+        });
+      } catch (err) {
+        if (err && err.name !== 'AbortError') {
+          showToast('No se pudo abrir el menú de compartir.');
+        }
+      }
+    });
+  }
+}
+
 async function init() {
   setupPwaInstall();
+  setupShareApp();
   bindEvents();
   try {
     await loadOfficialDataset();
