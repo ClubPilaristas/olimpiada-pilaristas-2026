@@ -9,7 +9,7 @@
 
 'use strict';
 
-const CACHE_NAME = 'ns-pilar-47om-v6';
+const CACHE_NAME = 'ns-pilar-47om-v7';
 
 const PRECACHE_ASSETS = [
   './',
@@ -27,6 +27,7 @@ const PRECACHE_ASSETS = [
   './assets/icon-512.png',
   './assets/apple-touch-icon.png',
   './assets/qr-app.png',
+  './assets/plano-colegio.jpg',
 ];
 
 self.addEventListener('install', (event) => {
