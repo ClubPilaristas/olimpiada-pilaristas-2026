@@ -811,6 +811,14 @@ body {
   color: var(--text-muted);
 }
 
+.info-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 4px;
+}
+
 .info-map-link {
   margin-top: 5px;
   display: inline-flex;
@@ -821,6 +829,115 @@ body {
   color: var(--blue);
   text-decoration: none;
   width: fit-content;
+}
+
+.info-card-links .info-map-link {
+  margin-top: 0;
+}
+
+.info-map-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: 0.81rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.school-map-preview {
+  appearance: none;
+  position: relative;
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #FFFFFF;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.school-map-preview:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.school-map-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 170px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.school-map-cta {
+  display: block;
+  padding: 6px 10px;
+  background: var(--navy);
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.modal-dialog-map {
+  width: min(calc(100% - 20px), 920px);
+}
+
+.map-modal-card {
+  padding: 16px;
+  gap: 12px;
+}
+
+.map-modal-body {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: auto;
+  max-height: 68vh;
+  -webkit-overflow-scrolling: touch;
+}
+
+.map-full-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.map-modal-actions {
+  justify-content: space-between;
+}
+
+.venue-links-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.mini-map-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--blue);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mini-map-btn:hover {
+  text-decoration: underline;
+}
+
+.cruce-card .mini-map-btn {
+  color: #0B6E87;
 }
 
 .info-map-link:hover {
