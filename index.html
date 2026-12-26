@@ -5,8 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Horarios, sedes y resultados de la 47 Olimpiada Marianista (Vitoria-Gasteiz 2026) para el Colegio Nuestra Señora del Pilar de Madrid (Club Pilaristas).">
   <meta name="theme-color" content="#0B2545">
-  <title>Club Pilaristas · 47 Olimpiada Marianista (Vitoria-Gasteiz 2026)</title>
-  <link rel="icon" type="image/png" href="assets/logo-club.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NS Pilar - 47 OM">
+  <title>NS Pilar - 47 Olimpiada Marianista · Club Pilaristas</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -17,9 +23,17 @@
     <div class="header-topbar">
       <div class="container header-topbar-inner">
         <span class="topbar-badge">47 Olimpiada Marianista · Vitoria-Gasteiz 2026</span>
-        <span class="topbar-updated" id="header-updated" aria-live="polite">
-          Actualizado: <strong id="last-updated-text">—</strong>
-        </span>
+        <div class="topbar-right">
+          <span class="topbar-updated" id="header-updated" aria-live="polite">
+            Actualizado: <strong id="last-updated-text">—</strong>
+          </span>
+          <button type="button" id="install-app-btn" class="install-app-btn" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m0 0-4-4m4 4 4-4M5 17v2a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span>Instalar app</span>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -456,6 +470,52 @@
       <div class="modal-footer-row">
         <button type="button" id="btn-admin-logout" class="link-btn">Cerrar sesión de admin</button>
         <button type="button" class="btn-secondary" data-close-dialog="admin-dialog">Cerrar panel</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal Guía para instalar la app en el móvil (iPhone / otros navegadores) -->
+  <dialog id="install-dialog" class="modal-dialog" aria-labelledby="install-dialog-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="install-dialog-heading">
+          <img src="assets/icon-192.png" alt="Icono NS Pilar - 47 OM" class="install-preview-icon" width="48" height="48">
+          <div>
+            <h2 id="install-dialog-title">Instalar NS Pilar - 47 OM</h2>
+            <p class="modal-subtitle">Acceso directo en tu pantalla de inicio</p>
+          </div>
+        </div>
+        <button type="button" class="modal-close" data-close-dialog="install-dialog" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <div id="install-guide-ios" class="install-steps" hidden>
+        <div class="install-step">
+          <span class="install-step-num">1</span>
+          <p>En <strong>Safari</strong>, pulsa el botón <strong>Compartir</strong> (el cuadrado con la flecha hacia arriba en la barra inferior).</p>
+        </div>
+        <div class="install-step">
+          <span class="install-step-num">2</span>
+          <p>Desliza y elige <strong>«Añadir a pantalla de inicio»</strong>. Después pulsa <strong>Añadir</strong> arriba a la derecha.</p>
+        </div>
+      </div>
+
+      <div id="install-guide-generic" class="install-steps" hidden>
+        <div class="install-step">
+          <span class="install-step-num">1</span>
+          <p>Abre el menú de tu navegador (los tres puntos <strong>⋮</strong> en Chrome/Android o Edge).</p>
+        </div>
+        <div class="install-step">
+          <span class="install-step-num">2</span>
+          <p>Pulsa <strong>«Instalar aplicación»</strong> o <strong>«Añadir a pantalla de inicio»</strong> para guardarla como app.</p>
+        </div>
+      </div>
+
+      <p class="admin-help">
+        Una vez instalada, se abre a pantalla completa con el logo de la 47 Olimpiada y podrás consultar los horarios guardados incluso sin cobertura.
+      </p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" data-close-dialog="install-dialog">Entendido</button>
       </div>
     </div>
   </dialog>
