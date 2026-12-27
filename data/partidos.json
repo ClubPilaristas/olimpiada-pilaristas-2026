@@ -4,8 +4,8 @@
   "schoolName": "Colegio Nuestra Señora del Pilar (Madrid)",
   "clubName": "Club Pilaristas",
   "sourceUrl": "https://olimpiadas.colegiosmarianistas.com/resultados/?vista=seguimiento&olim=47&calendario=vigente&favoritos=MAD",
-  "lastUpdated": "2026-12-27T17:38:46.223Z",
-  "lastUpdatedText": "27/12/2026, 18:38",
+  "lastUpdated": "2026-12-27T18:10:58.443Z",
+  "lastUpdatedText": "27/12/2026, 19:10",
   "schools": [
     {
       "code": "ALD",
@@ -817,8 +817,11 @@
       "venueAddress": "Avda. de Bratislava, 2, 01003 Vitoria-Gasteiz",
       "court": "BC Campo 2",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Centro+Civico+Salburua+Avenida+Bratislava+2+Vitoria-Gasteiz",
-      "status": "pending",
-      "score": null,
+      "status": "final",
+      "score": [
+        "58",
+        "21"
+      ],
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2252&calendario=vigente"
     },
     {
@@ -852,8 +855,11 @@
       "venueAddress": "Calle Luis Heintz, 5, 01008 Vitoria-Gasteiz",
       "court": "BC Frontón",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz",
-      "status": "pending",
-      "score": null,
+      "status": "final",
+      "score": [
+        "18",
+        "36"
+      ],
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2294&calendario=vigente"
     },
     {
@@ -887,8 +893,11 @@
       "venueAddress": "Plaza Zuberoa, 1, 01002 Vitoria-Gasteiz",
       "court": "VB Campo 1",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Centro+Civico+Iparralde+Plaza+Zuberoa+1+Vitoria-Gasteiz",
-      "status": "pending",
-      "score": null,
+      "status": "final",
+      "score": [
+        "3",
+        "0"
+      ],
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2428&calendario=vigente"
     },
     {
@@ -960,7 +969,7 @@
       "venueAddress": "Calle Luis Heintz, 5, 01008 Vitoria-Gasteiz",
       "court": "VB Minivoley",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz",
-      "status": "scheduled_live",
+      "status": "pending",
       "score": null,
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2381&calendario=vigente"
     },
@@ -995,7 +1004,7 @@
       "venueAddress": "Plaza Zuberoa, 1, 01002 Vitoria-Gasteiz",
       "court": "VB Campo 1",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Centro+Civico+Iparralde+Plaza+Zuberoa+1+Vitoria-Gasteiz",
-      "status": "scheduled_live",
+      "status": "pending",
       "score": null,
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2404&calendario=vigente"
     },
@@ -1030,8 +1039,11 @@
       "venueAddress": "Calle Urkiola Mendatearen, 01010 Vitoria-Gasteiz",
       "court": "Fútbol Campo 4",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Campo+de+Futbol+La+Vitoriana+Vitoria-Gasteiz",
-      "status": "scheduled_live",
-      "score": null,
+      "status": "final",
+      "score": [
+        "3",
+        "5"
+      ],
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2478&calendario=vigente"
     },
     {
