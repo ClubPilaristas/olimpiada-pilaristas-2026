@@ -1457,13 +1457,58 @@ function setupSchoolMap() {
   }
 }
 
+let lastAutoRefreshMs = 0;
+
+async function refreshPublishedData({ silent = false } = {}) {
+  const btn = document.getElementById('topbar-refresh-btn');
+  if (btn) {
+    btn.disabled = true;
+    btn.classList.add('is-spinning');
+  }
+  try {
+    const prevUpdated = state.dataset ? state.dataset.lastUpdated : '';
+    const data = await loadOfficialDataset();
+    lastAutoRefreshMs = Date.now();
+    refreshAllViews();
+    if (!silent) {
+      if (data.lastUpdated && data.lastUpdated !== prevUpdated) {
+        showToast(`¡Nuevos datos cargados! (${data.lastUpdatedText})`);
+      } else {
+        showToast(`Al día (${data.lastUpdatedText || 'sin cambios'})`);
+      }
+    }
+  } catch (err) {
+    if (!silent) showToast('Sin conexión: mostrando datos guardados.');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.classList.remove('is-spinning');
+    }
+  }
+}
+
+function setupAutoRefresh() {
+  const btn = document.getElementById('topbar-refresh-btn');
+  if (btn) {
+    btn.addEventListener('click', () => refreshPublishedData({ silent: false }));
+  }
+  // Al volver a abrir la app desde segundo plano, comprobar si hay resultados nuevos
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && Date.now() - lastAutoRefreshMs > 60000) {
+      refreshPublishedData({ silent: true });
+    }
+  });
+}
+
 async function init() {
   setupPwaInstall();
   setupShareApp();
   setupSchoolMap();
+  setupAutoRefresh();
   bindEvents();
   try {
     await loadOfficialDataset();
+    lastAutoRefreshMs = Date.now();
     refreshAllViews();
 
     const params = new URLSearchParams(window.location.search);
