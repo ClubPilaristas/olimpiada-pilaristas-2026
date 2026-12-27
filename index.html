@@ -265,6 +265,18 @@
                 </svg>
               </a>
             </div>
+
+            <div class="info-card info-card-medical">
+              <span class="info-card-tag">Asistencia sanitaria</span>
+              <h3>Accidente deportivo y urgencias</h3>
+              <p class="info-address">Servicio sanitario y ambulancia en el colegio. Hospital Quirónsalud (<strong>945 25 25 00</strong>), enfermedad común y emergencias (Txagorritxu · <strong>945 00 70 00</strong>).</p>
+              <div class="info-card-links">
+                <button type="button" class="info-map-link info-map-btn" data-open-medical>
+                  Ver guía médica y teléfonos ›
+                </button>
+                <a class="info-map-link" href="tel:945252500">Llamar Quirónsalud</a>
+              </div>
+            </div>
           </div>
 
           <div class="info-venues-wrap">
@@ -452,6 +464,11 @@
         <p class="footer-brand">Club Pilaristas · Colegio Nuestra Señora del Pilar (Madrid)</p>
         <p class="footer-meta">
           47 Olimpiada Marianista · Vitoria-Gasteiz 2026 · Última actualización: <strong id="footer-updated-text">—</strong>
+        </p>
+        <p class="footer-links">
+          <button type="button" class="footer-link-btn" data-open-medical>
+            Asistencia médica y accidente deportivo
+          </button>
         </p>
       </div>
 
@@ -660,6 +677,110 @@
           Abrir imagen completa (zoom) ↗
         </a>
         <button type="button" class="btn-primary" data-close-dialog="map-dialog">Cerrar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal Asistencia médica, accidente deportivo y emergencias (Dossier oficial pp. 24-25) -->
+  <dialog id="medical-dialog" class="modal-dialog modal-dialog-wide" aria-labelledby="medical-dialog-title">
+    <div class="modal-card medical-modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="medical-dialog-title">Accidente deportivo y asistencia médica</h2>
+          <p class="modal-subtitle">Protocolo oficial de la 47 Olimpiada Marianista (Vitoria-Gasteiz 2026)</p>
+        </div>
+        <button type="button" class="modal-close" data-close-dialog="medical-dialog" aria-label="Cerrar">&times;</button>
+      </div>
+
+      <div class="medical-body">
+        <!-- Emergencia destacada -->
+        <div class="medical-alert">
+          <div class="medical-alert-head">
+            <span class="medical-pill-urgent">En caso de emergencia</span>
+            <div class="medical-emergency-phones">
+              <a class="medical-tel-btn is-urgent" href="tel:112">112</a>
+              <a class="medical-tel-btn is-urgent" href="tel:945007000">945 00 70 00</a>
+            </div>
+          </div>
+          <p class="medical-hospital-name">Hospital Txagorritxu</p>
+          <p class="medical-text">
+            C/ José Achotegui, 3, Vitoria-Gasteiz ·
+            <a href="https://www.google.com/maps/search/?api=1&query=Hospital+Txagorritxu+Calle+Jose+Achotegui+3+Vitoria-Gasteiz" target="_blank" rel="noopener noreferrer">Abrir en Google Maps ↗</a>
+          </p>
+        </div>
+
+        <!-- Servicios médicos en el colegio -->
+        <section class="medical-section">
+          <h3>Servicios médicos en el colegio</h3>
+          <p class="medical-text">
+            En el colegio hay un <strong>servicio sanitario</strong> y una <strong>ambulancia</strong>. Si un deportista necesita asistencia sanitaria, deberá estar <strong>acompañado en todo momento por un responsable de su colegio</strong>.
+          </p>
+        </section>
+
+        <!-- Accidente deportivo -->
+        <section class="medical-section medical-section-accent">
+          <h3>Accidente deportivo (seguro y hospital)</h3>
+          <ul class="medical-list">
+            <li>Cada colegio dispone de un listado actualizado del alumnado con seguro de accidentes. La organización contrata un seguro para quienes no lo tengan.</li>
+            <li><strong>Si tiene seguro:</strong> acudir al hospital con la <strong>póliza del colegio</strong> (solicitar copia a los administradores).</li>
+            <li><strong>Si no dispone de seguro:</strong> contactar con la <strong>administración del colegio organizador</strong> para solicitar el documento acreditativo con el número de póliza.</li>
+          </ul>
+          <div class="medical-hospital-box">
+            <div>
+              <strong>Hospital Quirónsalud</strong> <small>(con parte de accidentes)</small><br>
+              <span>C/ La Esperanza, 3, Vitoria-Gasteiz</span>
+            </div>
+            <div class="medical-box-actions">
+              <a class="medical-tel-btn" href="tel:945252500">945 25 25 00</a>
+              <a class="medical-map-btn" href="https://www.google.com/maps/search/?api=1&query=Hospital+Quironsalud+Calle+La+Esperanza+3+Vitoria-Gasteiz" target="_blank" rel="noopener noreferrer">Mapa ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Enfermedad común -->
+        <section class="medical-section">
+          <h3>Enfermedad común</h3>
+          <p class="medical-text">
+            Todos los participantes deben llevar la <strong>tarjeta de la Seguridad Social</strong> o seguro médico privado. Centros disponibles:
+          </p>
+          <div class="medical-table-wrap">
+            <table class="medical-table">
+              <thead>
+                <tr>
+                  <th>Centro</th>
+                  <th>Dirección</th>
+                  <th>Horario</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>PAC San Martín</strong></td>
+                  <td><a href="https://www.google.com/maps/search/?api=1&query=PAC+San+Martin+Calle+Pintor+Teodoro+Dublang+23+Vitoria-Gasteiz" target="_blank" rel="noopener noreferrer">C/ Pintor Teodoro Dublang, 23</a></td>
+                  <td>L-V cerrado<br>S-D y festivos 9:00–24:00</td>
+                </tr>
+                <tr>
+                  <td><strong>PAC Olaguibel</strong></td>
+                  <td><a href="https://www.google.com/maps/search/?api=1&query=PAC+Olaguibel+Calle+Olaguibel+31+Vitoria-Gasteiz" target="_blank" rel="noopener noreferrer">C/ Olaguibel, 31</a></td>
+                  <td>L-V 17:00–24:00<br>S-D y festivos 9:00–24:00</td>
+                </tr>
+                <tr>
+                  <td><strong>Hospital Txagorritxu</strong></td>
+                  <td><a href="https://www.google.com/maps/search/?api=1&query=Hospital+Txagorritxu+Calle+Jose+Achotegui+3+Vitoria-Gasteiz" target="_blank" rel="noopener noreferrer">C/ José Achotegui, 3</a></td>
+                  <td>24 h</td>
+                </tr>
+                <tr>
+                  <td><strong>Hospital Santiago</strong></td>
+                  <td><a href="https://www.google.com/maps/search/?api=1&query=Hospital+Santiago+Calle+Olaguibel+29+Vitoria-Gasteiz" target="_blank" rel="noopener noreferrer">C/ Olaguibel, 29</a></td>
+                  <td>24 h</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" data-close-dialog="medical-dialog">Cerrar</button>
       </div>
     </div>
   </dialog>
