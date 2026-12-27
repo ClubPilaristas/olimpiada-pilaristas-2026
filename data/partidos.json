@@ -4,8 +4,8 @@
   "schoolName": "Colegio Nuestra Señora del Pilar (Madrid)",
   "clubName": "Club Pilaristas",
   "sourceUrl": "https://olimpiadas.colegiosmarianistas.com/resultados/?vista=seguimiento&olim=47&calendario=vigente&favoritos=MAD",
-  "lastUpdated": "2026-12-27T19:59:49.771Z",
-  "lastUpdatedText": "27/12/2026, 20:59",
+  "lastUpdated": "2026-12-27T21:44:52.953Z",
+  "lastUpdatedText": "27/12/2026, 22:44",
   "schools": [
     {
       "code": "ALD",
@@ -1401,6 +1401,111 @@
       "status": "next",
       "score": null,
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2383&calendario=vigente"
+    },
+    {
+      "id": 2492,
+      "teamId": "f7:c:m",
+      "teams": [
+        "3A",
+        "MAD"
+      ],
+      "names": [
+        "3A",
+        "El Pilar (Madrid)"
+      ],
+      "rival": "3A",
+      "madIndex": 1,
+      "dep": "f7",
+      "sport": "Fútbol 7",
+      "cat": "c",
+      "category": "Cadete",
+      "sex": "m",
+      "gender": "Masculino",
+      "teamLabel": "Fútbol 7 · Cadete · Mas.",
+      "phase": "Grupo C",
+      "date": "2026-12-29 13:30:00",
+      "day": "2026-12-29",
+      "time": "13:30",
+      "timeLabel": "29/12 13:30",
+      "place": "La Vitoriana · Fútbol Campo 1",
+      "venueKey": "La Vitoriana",
+      "venueName": "Campo de Fútbol de La Vitoriana",
+      "venueAddress": "Calle Urkiola Mendatearen, 01010 Vitoria-Gasteiz",
+      "court": "Fútbol Campo 1",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Campo+de+Futbol+La+Vitoriana+Vitoria-Gasteiz",
+      "status": "next",
+      "score": null,
+      "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2492&calendario=vigente"
+    },
+    {
+      "id": 2333,
+      "teamId": "bc:c:m",
+      "teams": [
+        "1A",
+        "MAD"
+      ],
+      "names": [
+        "1A",
+        "El Pilar (Madrid)"
+      ],
+      "rival": "1A",
+      "madIndex": 1,
+      "dep": "bc",
+      "sport": "Baloncesto",
+      "cat": "c",
+      "category": "Cadete",
+      "sex": "m",
+      "gender": "Masculino",
+      "teamLabel": "Baloncesto · Cadete · Mas.",
+      "phase": "Semifinal",
+      "date": "2026-12-29 17:15:00",
+      "day": "2026-12-29",
+      "time": "17:15",
+      "timeLabel": "29/12 17:15",
+      "place": "Salburua · BC Campo 1",
+      "venueKey": "Salburua",
+      "venueName": "Centro Cívico Salburua",
+      "venueAddress": "Avda. de Bratislava, 2, 01003 Vitoria-Gasteiz",
+      "court": "BC Campo 1",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Centro+Civico+Salburua+Avenida+Bratislava+2+Vitoria-Gasteiz",
+      "status": "next",
+      "score": null,
+      "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2333&calendario=vigente"
+    },
+    {
+      "id": 2414,
+      "teamId": "vb:c:f",
+      "teams": [
+        "MAD",
+        "Mejor 2º"
+      ],
+      "names": [
+        "El Pilar (Madrid)",
+        "Mejor 2º"
+      ],
+      "rival": "Mejor 2º",
+      "madIndex": 0,
+      "dep": "vb",
+      "sport": "Voleibol",
+      "cat": "c",
+      "category": "Cadete",
+      "sex": "f",
+      "gender": "Femenino",
+      "teamLabel": "Voleibol · Cadete · Fem.",
+      "phase": "Semifinal",
+      "date": "2026-12-29 18:30:00",
+      "day": "2026-12-29",
+      "time": "18:30",
+      "timeLabel": "29/12 18:30",
+      "place": "Iparralde · VB Campo 2",
+      "venueKey": "Iparralde",
+      "venueName": "Centro Cívico Iparralde",
+      "venueAddress": "Plaza Zuberoa, 1, 01002 Vitoria-Gasteiz",
+      "court": "VB Campo 2",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Centro+Civico+Iparralde+Plaza+Zuberoa+1+Vitoria-Gasteiz",
+      "status": "next",
+      "score": null,
+      "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2414&calendario=vigente"
     },
     {
       "id": 2503,
