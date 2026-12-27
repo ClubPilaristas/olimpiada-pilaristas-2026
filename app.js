@@ -1457,6 +1457,19 @@ function setupSchoolMap() {
   }
 }
 
+function setupMedicalDialog() {
+  const dlg = document.getElementById('medical-dialog');
+  if (!dlg) return;
+  document.querySelectorAll('[data-open-medical]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!dlg.open) dlg.showModal();
+    });
+  });
+  dlg.addEventListener('click', (e) => {
+    if (e.target === dlg) dlg.close();
+  });
+}
+
 let lastAutoRefreshMs = 0;
 
 async function refreshPublishedData({ silent = false } = {}) {
@@ -1504,6 +1517,7 @@ async function init() {
   setupPwaInstall();
   setupShareApp();
   setupSchoolMap();
+  setupMedicalDialog();
   setupAutoRefresh();
   bindEvents();
   try {
