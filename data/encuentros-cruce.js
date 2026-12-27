@@ -1,6 +1,6 @@
 /**
  * Encuentros cruce oficiales — 47 Olimpiada Marianista (Vitoria-Gasteiz 2026)
- * Fuente: documento oficial "Encuentros cruce", página 5 (El Pilar - Madrid).
+ * Fuente: hoja oficial actualizada "Encuentros cruce" — El Pilar (Madrid).
  *
  * Se guarda aparte de data/partidos.json para que scraper.js no lo sobrescriba
  * al actualizar resultados y cruces clasificatorios.
@@ -12,31 +12,6 @@ window.ENCUENTROS_CRUCE_MAD = [
   // Domingo 27 de diciembre
   {
     id: 'cruce-1',
-    type: 'cruce',
-    teamId: 'vb:c:f',
-    dep: 'vb',
-    sport: 'Voleibol',
-    cat: 'c',
-    category: 'Cadete',
-    sex: 'f',
-    gender: 'Femenino',
-    teamShort: 'Cadete · Vóley fem.',
-    day: '2026-12-27',
-    time: '15:00',
-    date: '2026-12-27 15:00:00',
-    room: 'Clase 2',
-    place: 'Colegio (Santa María) · Clase 2',
-    venueName: 'Santa María Ikastetxea - Marianistas',
-    venueAddress: 'Calle Luis Heintz, 5, 01008 Vitoria-Gasteiz',
-    mapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz',
-    partners: [
-      { school: 'Valencia', team: 'Baloncesto fem.' },
-      { school: 'Ciudad Real', team: 'Fútbol masc.' },
-    ],
-  },
-  {
-    id: 'cruce-2',
     type: 'cruce',
     teamId: 'vb:a:f',
     dep: 'vb',
@@ -61,7 +36,7 @@ window.ENCUENTROS_CRUCE_MAD = [
     ],
   },
   {
-    id: 'cruce-3',
+    id: 'cruce-2',
     type: 'cruce',
     teamId: 'bc:a:m',
     dep: 'bc',
@@ -88,7 +63,7 @@ window.ENCUENTROS_CRUCE_MAD = [
 
   // Lunes 28 de diciembre
   {
-    id: 'cruce-4',
+    id: 'cruce-3',
     type: 'cruce',
     teamId: 'bc:a:f',
     dep: 'bc',
@@ -113,7 +88,7 @@ window.ENCUENTROS_CRUCE_MAD = [
     ],
   },
   {
-    id: 'cruce-5',
+    id: 'cruce-4',
     type: 'cruce',
     teamId: 'bc:c:f',
     dep: 'bc',
@@ -138,7 +113,7 @@ window.ENCUENTROS_CRUCE_MAD = [
     ],
   },
   {
-    id: 'cruce-6',
+    id: 'cruce-5',
     type: 'cruce',
     teamId: 'f7:a:m',
     dep: 'f7',
@@ -165,6 +140,31 @@ window.ENCUENTROS_CRUCE_MAD = [
 
   // Martes 29 de diciembre
   {
+    id: 'cruce-6',
+    type: 'cruce',
+    teamId: 'vb:c:f',
+    dep: 'vb',
+    sport: 'Voleibol',
+    cat: 'c',
+    category: 'Cadete',
+    sex: 'f',
+    gender: 'Femenino',
+    teamShort: 'Cadete · Vóley fem.',
+    day: '2026-12-29',
+    time: '15:00',
+    date: '2026-12-29 15:00:00',
+    room: 'Clase 1',
+    place: 'Colegio (Santa María) · Clase 1',
+    venueName: 'Santa María Ikastetxea - Marianistas',
+    venueAddress: 'Calle Luis Heintz, 5, 01008 Vitoria-Gasteiz',
+    mapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz',
+    partners: [
+      { school: 'Ciudad Real', team: 'Baloncesto masc.' },
+      { school: 'Santa Ana y San Rafael', team: 'Fútbol masc.' },
+    ],
+  },
+  {
     id: 'cruce-7',
     type: 'cruce',
     teamId: 'f7:c:m',
@@ -184,10 +184,7 @@ window.ENCUENTROS_CRUCE_MAD = [
     venueAddress: 'Calle Luis Heintz, 5, 01008 Vitoria-Gasteiz',
     mapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz',
-    partners: [
-      { school: 'Amorós', team: 'Baloncesto masc.' },
-      { school: 'Vitoria Gasteiz', team: 'Vóley fem.' },
-    ],
+    partners: [{ school: 'Vitoria Gasteiz', team: 'Vóley fem.' }],
   },
   {
     id: 'cruce-8',
