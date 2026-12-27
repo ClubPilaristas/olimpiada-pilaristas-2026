@@ -4,8 +4,8 @@
   "schoolName": "Colegio Nuestra Señora del Pilar (Madrid)",
   "clubName": "Club Pilaristas",
   "sourceUrl": "https://olimpiadas.colegiosmarianistas.com/resultados/?vista=seguimiento&olim=47&calendario=vigente&favoritos=MAD",
-  "lastUpdated": "2026-12-27T11:58:07.423Z",
-  "lastUpdatedText": "27/12/2026, 12:58",
+  "lastUpdated": "2026-12-27T12:08:20.257Z",
+  "lastUpdatedText": "27/12/2026, 13:08",
   "schools": [
     {
       "code": "ALD",
@@ -475,8 +475,11 @@
       "venueAddress": "Calle Joaquín José Landázuri, 11, 01008 Vitoria-Gasteiz",
       "court": "BC Campo 1",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Polideportivo+Landazuri+Calle+Joaquin+Jose+Landazuri+11+Vitoria-Gasteiz",
-      "status": "pending",
-      "score": null,
+      "status": "final",
+      "score": [
+        "25",
+        "51"
+      ],
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2291&calendario=vigente"
     },
     {
