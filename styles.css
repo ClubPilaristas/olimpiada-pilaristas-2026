@@ -823,6 +823,244 @@ body {
   background: #F3FBF8;
 }
 
+.info-card-medical {
+  border-left-color: #C81E1E;
+  background: #FEF2F2;
+}
+
+.info-card-medical .info-card-tag {
+  color: #B91C1C;
+}
+
+.info-card-medical .info-map-link {
+  color: #B91C1C;
+}
+
+/* Footer medical button */
+.footer-links {
+  margin: 5px 0 0;
+}
+
+.footer-link-btn {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #93C5FD;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.footer-link-btn:hover {
+  color: #FFFFFF;
+}
+
+/* Medical / Sports accident modal */
+.medical-modal-card {
+  max-height: 88vh;
+}
+
+.medical-body {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 2px;
+}
+
+.medical-alert {
+  background: #FEF2F2;
+  border: 1.5px solid #F5B4B4;
+  border-left: 5px solid #C81E1E;
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.medical-alert-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.medical-pill-urgent {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: #C81E1E;
+  color: #FFFFFF;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.medical-emergency-phones {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.medical-hospital-name {
+  margin: 2px 0 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #7F1D1D;
+}
+
+.medical-section {
+  background: var(--ice);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.medical-section-accent {
+  background: #F4FAFC;
+  border-color: #B2DCE8;
+}
+
+.medical-section h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.medical-text {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.medical-text a {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.medical-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.82rem;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.medical-hospital-box {
+  background: #FFFFFF;
+  border: 1px solid #96CFDE;
+  border-radius: 8px;
+  padding: 9px 11px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.83rem;
+  color: var(--text);
+}
+
+.medical-hospital-box small {
+  color: var(--text-muted);
+}
+
+.medical-box-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.medical-tel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.medical-tel-btn.is-urgent {
+  background: #C81E1E;
+}
+
+.medical-map-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--sky-soft);
+  border: 1px solid #B7DDFB;
+  color: var(--blue);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.medical-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #FFFFFF;
+}
+
+.medical-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+  text-align: left;
+}
+
+.medical-table th,
+.medical-table td {
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.medical-table tr:last-child td {
+  border-bottom: none;
+}
+
+.medical-table th {
+  background: var(--navy);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.medical-table a {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.medical-table a:hover {
+  text-decoration: underline;
+}
+
 .info-card-tag {
   font-size: 0.68rem;
   font-weight: 700;
