@@ -9,7 +9,7 @@
 
 'use strict';
 
-const CACHE_NAME = 'ns-pilar-47om-v7';
+const CACHE_NAME = 'ns-pilar-47om-v8';
 
 const PRECACHE_ASSETS = [
   './',
