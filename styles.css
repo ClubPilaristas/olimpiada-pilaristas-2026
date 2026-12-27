@@ -113,11 +113,44 @@ body {
 .topbar-updated {
   color: rgba(255, 255, 255, 0.88);
   font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .topbar-updated strong {
   color: #FFFFFF;
   font-weight: 700;
+}
+
+.topbar-refresh-btn {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.25s ease;
+}
+
+.topbar-refresh-btn:hover {
+  background: var(--sky);
+  border-color: var(--sky);
+}
+
+.topbar-refresh-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.topbar-refresh-btn.is-spinning svg {
+  animation: spin 0.7s linear infinite;
 }
 
 .install-app-btn {
