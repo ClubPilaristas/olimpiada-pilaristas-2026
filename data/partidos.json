@@ -4,8 +4,8 @@
   "schoolName": "Colegio Nuestra Señora del Pilar (Madrid)",
   "clubName": "Club Pilaristas",
   "sourceUrl": "https://olimpiadas.colegiosmarianistas.com/resultados/?vista=seguimiento&olim=47&calendario=vigente&favoritos=MAD",
-  "lastUpdated": "2026-12-27T10:42:47.023Z",
-  "lastUpdatedText": "27/12/2026, 11:42",
+  "lastUpdated": "2026-12-27T11:21:05.775Z",
+  "lastUpdatedText": "27/12/2026, 12:21",
   "schools": [
     {
       "code": "ALD",
@@ -361,8 +361,11 @@
       "venueAddress": "Calle Urkiola Mendatearen, 01010 Vitoria-Gasteiz",
       "court": "Fútbol Campo 1",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Campo+de+Futbol+La+Vitoriana+Vitoria-Gasteiz",
-      "status": "pending",
-      "score": null,
+      "status": "final",
+      "score": [
+        "4",
+        "6"
+      ],
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2498&calendario=vigente"
     },
     {
@@ -396,8 +399,11 @@
       "venueAddress": "Calle Joaquín José Landázuri, 11, 01008 Vitoria-Gasteiz",
       "court": "BC Campo 1",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Polideportivo+Landazuri+Calle+Joaquin+Jose+Landazuri+11+Vitoria-Gasteiz",
-      "status": "pending",
-      "score": null,
+      "status": "final",
+      "score": [
+        "38",
+        "39"
+      ],
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2327&calendario=vigente"
     },
     {
@@ -431,8 +437,11 @@
       "venueAddress": "Calle Urkiola Mendatearen, 01010 Vitoria-Gasteiz",
       "court": "Fútbol Campo 1",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Campo+de+Futbol+La+Vitoriana+Vitoria-Gasteiz",
-      "status": "pending",
-      "score": null,
+      "status": "final",
+      "score": [
+        "3",
+        "1"
+      ],
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2438&calendario=vigente"
     },
     {
