@@ -4,8 +4,8 @@
   "schoolName": "Colegio Nuestra Señora del Pilar (Madrid)",
   "clubName": "Club Pilaristas",
   "sourceUrl": "https://olimpiadas.colegiosmarianistas.com/resultados/?vista=seguimiento&olim=47&calendario=vigente&favoritos=MAD",
-  "lastUpdated": "2026-12-28T08:27:09.017Z",
-  "lastUpdatedText": "28/12/2026, 09:27",
+  "lastUpdated": "2026-12-28T09:34:39.792Z",
+  "lastUpdatedText": "28/12/2026, 10:34",
   "schools": [
     {
       "code": "ALD",
@@ -1083,8 +1083,11 @@
       "venueAddress": "Calle Luis Heintz, 5, 01008 Vitoria-Gasteiz",
       "court": "BC Campo 1",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz",
-      "status": "scheduled_live",
-      "score": null,
+      "status": "final",
+      "score": [
+        "28",
+        "42"
+      ],
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2274&calendario=vigente"
     },
     {
@@ -1118,8 +1121,11 @@
       "venueAddress": "Calle Urkiola Mendatearen, 01010 Vitoria-Gasteiz",
       "court": "Fútbol Campo 2",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Campo+de+Futbol+La+Vitoriana+Vitoria-Gasteiz",
-      "status": "scheduled_live",
-      "score": null,
+      "status": "final",
+      "score": [
+        "0",
+        "9"
+      ],
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2500&calendario=vigente"
     },
     {
@@ -1153,7 +1159,7 @@
       "venueAddress": "Calle Luis Heintz, 5, 01008 Vitoria-Gasteiz",
       "court": "Fútbol Campo 2",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz",
-      "status": "scheduled_live",
+      "status": "pending",
       "score": null,
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2508&calendario=vigente"
     },
@@ -1188,7 +1194,7 @@
       "venueAddress": "Calle Urkiola Mendatearen, 01010 Vitoria-Gasteiz",
       "court": "Fútbol Campo 1",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Campo+de+Futbol+La+Vitoriana+Vitoria-Gasteiz",
-      "status": "next",
+      "status": "scheduled_live",
       "score": null,
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2437&calendario=vigente"
     },
@@ -1401,6 +1407,76 @@
       "status": "next",
       "score": null,
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2383&calendario=vigente"
+    },
+    {
+      "id": 2279,
+      "teamId": "bc:a:m",
+      "teams": [
+        "2A",
+        "MAD"
+      ],
+      "names": [
+        "2A",
+        "El Pilar (Madrid)"
+      ],
+      "rival": "2A",
+      "madIndex": 1,
+      "dep": "bc",
+      "sport": "Baloncesto",
+      "cat": "a",
+      "category": "Alevín",
+      "sex": "m",
+      "gender": "Masculino",
+      "teamLabel": "Baloncesto · Alevín · Mas.",
+      "phase": "Grupo B",
+      "date": "2026-12-29 11:00:00",
+      "day": "2026-12-29",
+      "time": "11:00",
+      "timeLabel": "29/12 11:00",
+      "place": "Salburua · BC Campo 1",
+      "venueKey": "Salburua",
+      "venueName": "Centro Cívico Salburua",
+      "venueAddress": "Avda. de Bratislava, 2, 01003 Vitoria-Gasteiz",
+      "court": "BC Campo 1",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Centro+Civico+Salburua+Avenida+Bratislava+2+Vitoria-Gasteiz",
+      "status": "next",
+      "score": null,
+      "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2279&calendario=vigente"
+    },
+    {
+      "id": 2280,
+      "teamId": "bc:a:m",
+      "teams": [
+        "MAD",
+        "2C"
+      ],
+      "names": [
+        "El Pilar (Madrid)",
+        "2C"
+      ],
+      "rival": "2C",
+      "madIndex": 0,
+      "dep": "bc",
+      "sport": "Baloncesto",
+      "cat": "a",
+      "category": "Alevín",
+      "sex": "m",
+      "gender": "Masculino",
+      "teamLabel": "Baloncesto · Alevín · Mas.",
+      "phase": "Grupo B",
+      "date": "2026-12-29 11:30:00",
+      "day": "2026-12-29",
+      "time": "11:30",
+      "timeLabel": "29/12 11:30",
+      "place": "Salburua · BC Campo 1",
+      "venueKey": "Salburua",
+      "venueName": "Centro Cívico Salburua",
+      "venueAddress": "Avda. de Bratislava, 2, 01003 Vitoria-Gasteiz",
+      "court": "BC Campo 1",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Centro+Civico+Salburua+Avenida+Bratislava+2+Vitoria-Gasteiz",
+      "status": "next",
+      "score": null,
+      "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2280&calendario=vigente"
     },
     {
       "id": 2492,
