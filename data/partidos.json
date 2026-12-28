@@ -4,8 +4,8 @@
   "schoolName": "Colegio Nuestra Señora del Pilar (Madrid)",
   "clubName": "Club Pilaristas",
   "sourceUrl": "https://olimpiadas.colegiosmarianistas.com/resultados/?vista=seguimiento&olim=47&calendario=vigente&favoritos=MAD",
-  "lastUpdated": "2026-12-28T11:19:45.455Z",
-  "lastUpdatedText": "28/12/2026, 12:19",
+  "lastUpdated": "2026-12-28T12:11:59.666Z",
+  "lastUpdatedText": "28/12/2026, 13:11",
   "schools": [
     {
       "code": "ALD",
@@ -1197,8 +1197,11 @@
       "venueAddress": "Calle Urkiola Mendatearen, 01010 Vitoria-Gasteiz",
       "court": "Fútbol Campo 1",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Campo+de+Futbol+La+Vitoriana+Vitoria-Gasteiz",
-      "status": "pending",
-      "score": null,
+      "status": "final",
+      "score": [
+        "5",
+        "2"
+      ],
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2437&calendario=vigente"
     },
     {
@@ -1410,6 +1413,41 @@
       "status": "next",
       "score": null,
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2383&calendario=vigente"
+    },
+    {
+      "id": 2451,
+      "teamId": "f7:a:m",
+      "teams": [
+        "MAD",
+        "SAR"
+      ],
+      "names": [
+        "El Pilar (Madrid)",
+        "Santa Ana y San Rafael"
+      ],
+      "rival": "Santa Ana y San Rafael",
+      "madIndex": 0,
+      "dep": "f7",
+      "sport": "Fútbol 7",
+      "cat": "a",
+      "category": "Alevín",
+      "sex": "m",
+      "gender": "Masculino",
+      "teamLabel": "Fútbol 7 · Alevín · Mas.",
+      "phase": "Cuartos de final",
+      "date": "2026-12-28 17:45:00",
+      "day": "2026-12-28",
+      "time": "17:45",
+      "timeLabel": "28/12 17:45",
+      "place": "La Vitoriana · Fútbol Campo 1",
+      "venueKey": "La Vitoriana",
+      "venueName": "Campo de Fútbol de La Vitoriana",
+      "venueAddress": "Calle Urkiola Mendatearen, 01010 Vitoria-Gasteiz",
+      "court": "Fútbol Campo 1",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Campo+de+Futbol+La+Vitoriana+Vitoria-Gasteiz",
+      "status": "next",
+      "score": null,
+      "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2451&calendario=vigente"
     },
     {
       "id": 2279,
