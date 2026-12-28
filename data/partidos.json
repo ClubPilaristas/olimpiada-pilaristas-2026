@@ -4,8 +4,8 @@
   "schoolName": "Colegio Nuestra Señora del Pilar (Madrid)",
   "clubName": "Club Pilaristas",
   "sourceUrl": "https://olimpiadas.colegiosmarianistas.com/resultados/?vista=seguimiento&olim=47&calendario=vigente&favoritos=MAD",
-  "lastUpdated": "2026-12-28T14:20:27.784Z",
-  "lastUpdatedText": "28/12/2026, 15:20",
+  "lastUpdated": "2026-12-28T15:14:00.143Z",
+  "lastUpdatedText": "28/12/2026, 16:14",
   "schools": [
     {
       "code": "ALD",
@@ -1235,8 +1235,11 @@
       "venueAddress": "Calle Luis Heintz, 5, 01008 Vitoria-Gasteiz",
       "court": "BC Campo 2",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz",
-      "status": "pending",
-      "score": null,
+      "status": "final",
+      "score": [
+        "27",
+        "30"
+      ],
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2251&calendario=vigente"
     },
     {
@@ -1270,8 +1273,11 @@
       "venueAddress": "Calle Joaquín José Landázuri, 11, 01008 Vitoria-Gasteiz",
       "court": "BC Campo 1",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Polideportivo+Landazuri+Calle+Joaquin+Jose+Landazuri+11+Vitoria-Gasteiz",
-      "status": "pending",
-      "score": null,
+      "status": "final",
+      "score": [
+        "14",
+        "30"
+      ],
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2292&calendario=vigente"
     },
     {
@@ -1450,6 +1456,41 @@
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2451&calendario=vigente"
     },
     {
+      "id": 2259,
+      "teamId": "bc:a:f",
+      "teams": [
+        "MAD",
+        "STM"
+      ],
+      "names": [
+        "El Pilar (Madrid)",
+        "Santa María (Madrid)"
+      ],
+      "rival": "Santa María (Madrid)",
+      "madIndex": 0,
+      "dep": "bc",
+      "sport": "Baloncesto",
+      "cat": "a",
+      "category": "Alevín",
+      "sex": "f",
+      "gender": "Femenino",
+      "teamLabel": "Baloncesto · Alevín · Fem.",
+      "phase": "Grupo A",
+      "date": "2026-12-29 11:00:00",
+      "day": "2026-12-29",
+      "time": "11:00",
+      "timeLabel": "29/12 11:00",
+      "place": "Salburua · BC Campo 2",
+      "venueKey": "Salburua",
+      "venueName": "Centro Cívico Salburua",
+      "venueAddress": "Avda. de Bratislava, 2, 01003 Vitoria-Gasteiz",
+      "court": "BC Campo 2",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Centro+Civico+Salburua+Avenida+Bratislava+2+Vitoria-Gasteiz",
+      "status": "next",
+      "score": null,
+      "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2259&calendario=vigente"
+    },
+    {
       "id": 2279,
       "teamId": "bc:a:m",
       "teams": [
@@ -1520,6 +1561,41 @@
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2280&calendario=vigente"
     },
     {
+      "id": 2261,
+      "teamId": "bc:a:f",
+      "teams": [
+        "2C",
+        "MAD"
+      ],
+      "names": [
+        "2C",
+        "El Pilar (Madrid)"
+      ],
+      "rival": "2C",
+      "madIndex": 1,
+      "dep": "bc",
+      "sport": "Baloncesto",
+      "cat": "a",
+      "category": "Alevín",
+      "sex": "f",
+      "gender": "Femenino",
+      "teamLabel": "Baloncesto · Alevín · Fem.",
+      "phase": "Grupo A",
+      "date": "2026-12-29 12:00:00",
+      "day": "2026-12-29",
+      "time": "12:00",
+      "timeLabel": "29/12 12:00",
+      "place": "Salburua · BC Campo 2",
+      "venueKey": "Salburua",
+      "venueName": "Centro Cívico Salburua",
+      "venueAddress": "Avda. de Bratislava, 2, 01003 Vitoria-Gasteiz",
+      "court": "BC Campo 2",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Centro+Civico+Salburua+Avenida+Bratislava+2+Vitoria-Gasteiz",
+      "status": "next",
+      "score": null,
+      "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2261&calendario=vigente"
+    },
+    {
       "id": 2492,
       "teamId": "f7:c:m",
       "teams": [
@@ -1553,6 +1629,41 @@
       "status": "next",
       "score": null,
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2492&calendario=vigente"
+    },
+    {
+      "id": 2314,
+      "teamId": "bc:c:f",
+      "teams": [
+        "MAD",
+        "4B"
+      ],
+      "names": [
+        "El Pilar (Madrid)",
+        "4B"
+      ],
+      "rival": "4B",
+      "madIndex": 0,
+      "dep": "bc",
+      "sport": "Baloncesto",
+      "cat": "c",
+      "category": "Cadete",
+      "sex": "f",
+      "gender": "Femenino",
+      "teamLabel": "Baloncesto · Cadete · Fem.",
+      "phase": "Grupo A",
+      "date": "2026-12-29 14:00:00",
+      "day": "2026-12-29",
+      "time": "14:00",
+      "timeLabel": "29/12 14:00",
+      "place": "Salburua · BC Campo 2",
+      "venueKey": "Salburua",
+      "venueName": "Centro Cívico Salburua",
+      "venueAddress": "Avda. de Bratislava, 2, 01003 Vitoria-Gasteiz",
+      "court": "BC Campo 2",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Centro+Civico+Salburua+Avenida+Bratislava+2+Vitoria-Gasteiz",
+      "status": "next",
+      "score": null,
+      "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2314&calendario=vigente"
     },
     {
       "id": 2333,
