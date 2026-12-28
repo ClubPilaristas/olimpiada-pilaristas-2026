@@ -4,8 +4,8 @@
   "schoolName": "Colegio Nuestra Señora del Pilar (Madrid)",
   "clubName": "Club Pilaristas",
   "sourceUrl": "https://olimpiadas.colegiosmarianistas.com/resultados/?vista=seguimiento&olim=47&calendario=vigente&favoritos=MAD",
-  "lastUpdated": "2026-12-28T15:14:00.143Z",
-  "lastUpdatedText": "28/12/2026, 16:14",
+  "lastUpdated": "2026-12-28T16:48:54.541Z",
+  "lastUpdatedText": "28/12/2026, 17:48",
   "schools": [
     {
       "code": "ALD",
@@ -42,6 +42,12 @@
       "name": "Logroño",
       "image": "https://olimpiadas.colegiosmarianistas.com/wp-content/uploads/imagenes/colegios/LOG.png",
       "url": "https://olimpiadas.colegiosmarianistas.com/equipos/?olim=47&col=LOG"
+    },
+    {
+      "code": "POL",
+      "name": "Pola de Lena",
+      "image": "https://olimpiadas.colegiosmarianistas.com/wp-content/uploads/imagenes/colegios/POL.png",
+      "url": "https://olimpiadas.colegiosmarianistas.com/equipos/?olim=47&col=POL"
     },
     {
       "code": "CAD",
@@ -1311,8 +1317,11 @@
       "venueAddress": "Calle Luis Heintz, 5, 01008 Vitoria-Gasteiz",
       "court": "BC Campo 2",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz",
-      "status": "scheduled_live",
-      "score": null,
+      "status": "final",
+      "score": [
+        "30",
+        "13"
+      ],
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2341&calendario=vigente"
     },
     {
@@ -1346,8 +1355,11 @@
       "venueAddress": "Calle Luis Heintz, 5, 01008 Vitoria-Gasteiz",
       "court": "Fútbol Campo 1",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz",
-      "status": "scheduled_live",
-      "score": null,
+      "status": "final",
+      "score": [
+        "6",
+        "4"
+      ],
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2501&calendario=vigente"
     },
     {
@@ -1381,7 +1393,7 @@
       "venueAddress": "Calle Luis Heintz, 5, 01008 Vitoria-Gasteiz",
       "court": "BC Campo 2",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz",
-      "status": "next",
+      "status": "scheduled_live",
       "score": null,
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2367&calendario=vigente"
     },
@@ -1416,7 +1428,7 @@
       "venueAddress": "Plaza Zuberoa, 1, 01002 Vitoria-Gasteiz",
       "court": "VB Campo 2",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Centro+Civico+Iparralde+Plaza+Zuberoa+1+Vitoria-Gasteiz",
-      "status": "next",
+      "status": "scheduled_live",
       "score": null,
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2383&calendario=vigente"
     },
@@ -1451,9 +1463,44 @@
       "venueAddress": "Calle Urkiola Mendatearen, 01010 Vitoria-Gasteiz",
       "court": "Fútbol Campo 1",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Campo+de+Futbol+La+Vitoriana+Vitoria-Gasteiz",
-      "status": "next",
+      "status": "scheduled_live",
       "score": null,
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2451&calendario=vigente"
+    },
+    {
+      "id": 2517,
+      "teamId": "f7:j:m",
+      "teams": [
+        "MAD",
+        "ZAR"
+      ],
+      "names": [
+        "El Pilar (Madrid)",
+        "Zaragoza"
+      ],
+      "rival": "Zaragoza",
+      "madIndex": 0,
+      "dep": "f7",
+      "sport": "Fútbol 7",
+      "cat": "j",
+      "category": "Juvenil",
+      "sex": "m",
+      "gender": "Masculino",
+      "teamLabel": "Fútbol 7 · Juvenil · Mas.",
+      "phase": "Cuartos de final",
+      "date": "2026-12-28 19:00:00",
+      "day": "2026-12-28",
+      "time": "19:00",
+      "timeLabel": "28/12 19:00",
+      "place": "La Vitoriana · Fútbol Campo 2",
+      "venueKey": "La Vitoriana",
+      "venueName": "Campo de Fútbol de La Vitoriana",
+      "venueAddress": "Calle Urkiola Mendatearen, 01010 Vitoria-Gasteiz",
+      "court": "Fútbol Campo 2",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Campo+de+Futbol+La+Vitoriana+Vitoria-Gasteiz",
+      "status": "next",
+      "score": null,
+      "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2517&calendario=vigente"
     },
     {
       "id": 2259,
@@ -1564,14 +1611,14 @@
       "id": 2261,
       "teamId": "bc:a:f",
       "teams": [
-        "2C",
+        "ZAR",
         "MAD"
       ],
       "names": [
-        "2C",
+        "Zaragoza",
         "El Pilar (Madrid)"
       ],
-      "rival": "2C",
+      "rival": "Zaragoza",
       "madIndex": 1,
       "dep": "bc",
       "sport": "Baloncesto",
@@ -1596,17 +1643,87 @@
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2261&calendario=vigente"
     },
     {
-      "id": 2492,
-      "teamId": "f7:c:m",
+      "id": 2350,
+      "teamId": "bc:j:f",
       "teams": [
-        "3A",
+        "MAD",
+        "2B"
+      ],
+      "names": [
+        "El Pilar (Madrid)",
+        "2B"
+      ],
+      "rival": "2B",
+      "madIndex": 0,
+      "dep": "bc",
+      "sport": "Baloncesto",
+      "cat": "j",
+      "category": "Juvenil",
+      "sex": "f",
+      "gender": "Femenino",
+      "teamLabel": "Baloncesto · Juvenil · Fem.",
+      "phase": "Grupo A",
+      "date": "2026-12-29 12:00:00",
+      "day": "2026-12-29",
+      "time": "12:00",
+      "timeLabel": "29/12 12:00",
+      "place": "Colegio · BC Campo 2",
+      "venueKey": "Colegio",
+      "venueName": "Santa María Ikastetxea - Marianistas",
+      "venueAddress": "Calle Luis Heintz, 5, 01008 Vitoria-Gasteiz",
+      "court": "BC Campo 2",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz",
+      "status": "next",
+      "score": null,
+      "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2350&calendario=vigente"
+    },
+    {
+      "id": 2352,
+      "teamId": "bc:j:f",
+      "teams": [
+        "2C",
         "MAD"
       ],
       "names": [
-        "3A",
+        "2C",
         "El Pilar (Madrid)"
       ],
-      "rival": "3A",
+      "rival": "2C",
+      "madIndex": 1,
+      "dep": "bc",
+      "sport": "Baloncesto",
+      "cat": "j",
+      "category": "Juvenil",
+      "sex": "f",
+      "gender": "Femenino",
+      "teamLabel": "Baloncesto · Juvenil · Fem.",
+      "phase": "Grupo A",
+      "date": "2026-12-29 13:00:00",
+      "day": "2026-12-29",
+      "time": "13:00",
+      "timeLabel": "29/12 13:00",
+      "place": "Colegio · BC Campo 2",
+      "venueKey": "Colegio",
+      "venueName": "Santa María Ikastetxea - Marianistas",
+      "venueAddress": "Calle Luis Heintz, 5, 01008 Vitoria-Gasteiz",
+      "court": "BC Campo 2",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz",
+      "status": "next",
+      "score": null,
+      "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2352&calendario=vigente"
+    },
+    {
+      "id": 2492,
+      "teamId": "f7:c:m",
+      "teams": [
+        "ZAR",
+        "MAD"
+      ],
+      "names": [
+        "Zaragoza",
+        "El Pilar (Madrid)"
+      ],
+      "rival": "Zaragoza",
       "madIndex": 1,
       "dep": "f7",
       "sport": "Fútbol 7",
@@ -1635,13 +1752,13 @@
       "teamId": "bc:c:f",
       "teams": [
         "MAD",
-        "4B"
+        "POL"
       ],
       "names": [
         "El Pilar (Madrid)",
-        "4B"
+        "Pola de Lena"
       ],
-      "rival": "4B",
+      "rival": "Pola de Lena",
       "madIndex": 0,
       "dep": "bc",
       "sport": "Baloncesto",
