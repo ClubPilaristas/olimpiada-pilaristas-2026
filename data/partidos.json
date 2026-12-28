@@ -4,8 +4,8 @@
   "schoolName": "Colegio Nuestra Señora del Pilar (Madrid)",
   "clubName": "Club Pilaristas",
   "sourceUrl": "https://olimpiadas.colegiosmarianistas.com/resultados/?vista=seguimiento&olim=47&calendario=vigente&favoritos=MAD",
-  "lastUpdated": "2026-12-28T13:13:33.817Z",
-  "lastUpdatedText": "28/12/2026, 14:13",
+  "lastUpdated": "2026-12-28T14:20:27.784Z",
+  "lastUpdatedText": "28/12/2026, 15:20",
   "schools": [
     {
       "code": "ALD",
@@ -1235,7 +1235,7 @@
       "venueAddress": "Calle Luis Heintz, 5, 01008 Vitoria-Gasteiz",
       "court": "BC Campo 2",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz",
-      "status": "scheduled_live",
+      "status": "pending",
       "score": null,
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2251&calendario=vigente"
     },
@@ -1270,7 +1270,7 @@
       "venueAddress": "Calle Joaquín José Landázuri, 11, 01008 Vitoria-Gasteiz",
       "court": "BC Campo 1",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Polideportivo+Landazuri+Calle+Joaquin+Jose+Landazuri+11+Vitoria-Gasteiz",
-      "status": "scheduled_live",
+      "status": "pending",
       "score": null,
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2292&calendario=vigente"
     },
@@ -1305,7 +1305,7 @@
       "venueAddress": "Calle Luis Heintz, 5, 01008 Vitoria-Gasteiz",
       "court": "BC Campo 2",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz",
-      "status": "next",
+      "status": "scheduled_live",
       "score": null,
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2341&calendario=vigente"
     },
@@ -1340,7 +1340,7 @@
       "venueAddress": "Calle Luis Heintz, 5, 01008 Vitoria-Gasteiz",
       "court": "Fútbol Campo 1",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz",
-      "status": "next",
+      "status": "scheduled_live",
       "score": null,
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2501&calendario=vigente"
     },
