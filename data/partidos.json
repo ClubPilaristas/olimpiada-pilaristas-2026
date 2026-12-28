@@ -4,8 +4,8 @@
   "schoolName": "Colegio Nuestra Señora del Pilar (Madrid)",
   "clubName": "Club Pilaristas",
   "sourceUrl": "https://olimpiadas.colegiosmarianistas.com/resultados/?vista=seguimiento&olim=47&calendario=vigente&favoritos=MAD",
-  "lastUpdated": "2026-12-28T19:21:11.881Z",
-  "lastUpdatedText": "28/12/2026, 20:21",
+  "lastUpdated": "2026-12-28T20:50:26.498Z",
+  "lastUpdatedText": "28/12/2026, 21:50",
   "schools": [
     {
       "code": "ALD",
@@ -1513,8 +1513,11 @@
       "venueAddress": "Calle Urkiola Mendatearen, 01010 Vitoria-Gasteiz",
       "court": "Fútbol Campo 2",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Campo+de+Futbol+La+Vitoriana+Vitoria-Gasteiz",
-      "status": "pending",
-      "score": null,
+      "status": "final",
+      "score": [
+        "0",
+        "0*"
+      ],
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2517&calendario=vigente"
     },
     {
@@ -1728,6 +1731,41 @@
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2392&calendario=vigente"
     },
     {
+      "id": 2522,
+      "teamId": "f7:j:m",
+      "teams": [
+        "POL",
+        "MAD"
+      ],
+      "names": [
+        "Pola de Lena",
+        "El Pilar (Madrid)"
+      ],
+      "rival": "Pola de Lena",
+      "madIndex": 1,
+      "dep": "f7",
+      "sport": "Fútbol 7",
+      "cat": "j",
+      "category": "Juvenil",
+      "sex": "m",
+      "gender": "Masculino",
+      "teamLabel": "Fútbol 7 · Juvenil · Mas.",
+      "phase": "Grupo B",
+      "date": "2026-12-29 12:15:00",
+      "day": "2026-12-29",
+      "time": "12:15",
+      "timeLabel": "29/12 12:15",
+      "place": "La Vitoriana · Fútbol Campo 3",
+      "venueKey": "La Vitoriana",
+      "venueName": "Campo de Fútbol de La Vitoriana",
+      "venueAddress": "Calle Urkiola Mendatearen, 01010 Vitoria-Gasteiz",
+      "court": "Fútbol Campo 3",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Campo+de+Futbol+La+Vitoriana+Vitoria-Gasteiz",
+      "status": "next",
+      "score": null,
+      "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2522&calendario=vigente"
+    },
+    {
       "id": 2352,
       "teamId": "bc:j:f",
       "teams": [
@@ -1907,13 +1945,13 @@
       "teamId": "bc:j:m",
       "teams": [
         "MAD",
-        "3A"
+        "AMO"
       ],
       "names": [
         "El Pilar (Madrid)",
-        "3A"
+        "Amorós"
       ],
-      "rival": "3A",
+      "rival": "Amorós",
       "madIndex": 0,
       "dep": "bc",
       "sport": "Baloncesto",
@@ -1941,14 +1979,14 @@
       "id": 2333,
       "teamId": "bc:c:m",
       "teams": [
-        "1A",
+        "CAD",
         "MAD"
       ],
       "names": [
-        "1A",
+        "San Felipe Neri",
         "El Pilar (Madrid)"
       ],
-      "rival": "1A",
+      "rival": "San Felipe Neri",
       "madIndex": 1,
       "dep": "bc",
       "sport": "Baloncesto",
@@ -1977,13 +2015,13 @@
       "teamId": "f7:a:m",
       "teams": [
         "MAD",
-        "Gan. QF2"
+        "STM"
       ],
       "names": [
         "El Pilar (Madrid)",
-        "Gan. QF2"
+        "Santa María (Madrid)"
       ],
-      "rival": "Gan. QF2",
+      "rival": "Santa María (Madrid)",
       "madIndex": 0,
       "dep": "f7",
       "sport": "Fútbol 7",
