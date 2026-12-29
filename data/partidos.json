@@ -4,8 +4,8 @@
   "schoolName": "Colegio Nuestra Señora del Pilar (Madrid)",
   "clubName": "Club Pilaristas",
   "sourceUrl": "https://olimpiadas.colegiosmarianistas.com/resultados/?vista=seguimiento&olim=47&calendario=vigente&favoritos=MAD",
-  "lastUpdated": "2026-12-29T18:59:13.452Z",
-  "lastUpdatedText": "29/12/2026, 19:59",
+  "lastUpdated": "2026-12-29T19:46:50.752Z",
+  "lastUpdatedText": "29/12/2026, 20:46",
   "schools": [
     {
       "code": "ALB",
@@ -2165,8 +2165,11 @@
       "venueAddress": "Plaza Zuberoa, 1, 01002 Vitoria-Gasteiz",
       "court": "VB Campo 2",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Centro+Civico+Iparralde+Plaza+Zuberoa+1+Vitoria-Gasteiz",
-      "status": "pending",
-      "score": null,
+      "status": "final",
+      "score": [
+        "1",
+        "2"
+      ],
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2414&calendario=vigente"
     },
     {
@@ -2238,7 +2241,7 @@
       "venueAddress": "Calle Urkiola Mendatearen, 01010 Vitoria-Gasteiz",
       "court": "Fútbol Campo 2",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Campo+de+Futbol+La+Vitoriana+Vitoria-Gasteiz",
-      "status": "scheduled_live",
+      "status": "pending",
       "score": null,
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2549&calendario=vigente"
     },
@@ -2273,7 +2276,7 @@
       "venueAddress": "Calle Luis Heintz, 5, 01008 Vitoria-Gasteiz",
       "court": "Fútbol Campo 1",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz",
-      "status": "scheduled_live",
+      "status": "pending",
       "score": null,
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2503&calendario=vigente"
     },
@@ -2346,6 +2349,41 @@
       "status": "next",
       "score": null,
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2395&calendario=vigente"
+    },
+    {
+      "id": 2420,
+      "teamId": "vb:c:f",
+      "teams": [
+        "AMO",
+        "MAD"
+      ],
+      "names": [
+        "Amorós",
+        "El Pilar (Madrid)"
+      ],
+      "rival": "Amorós",
+      "madIndex": 1,
+      "dep": "vb",
+      "sport": "Voleibol",
+      "cat": "c",
+      "category": "Cadete",
+      "sex": "f",
+      "gender": "Femenino",
+      "teamLabel": "Voleibol · Cadete · Fem.",
+      "phase": "Grupo B",
+      "date": "2026-12-30 09:00:00",
+      "day": "2026-12-30",
+      "time": "09:00",
+      "timeLabel": "30/12 09:00",
+      "place": "Colegio · VB Polideportivo",
+      "venueKey": "Colegio",
+      "venueName": "Santa María Ikastetxea - Marianistas",
+      "venueAddress": "Calle Luis Heintz, 5, 01008 Vitoria-Gasteiz",
+      "court": "VB Polideportivo",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz",
+      "status": "next",
+      "score": null,
+      "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2420&calendario=vigente"
     },
     {
       "id": 2435,
