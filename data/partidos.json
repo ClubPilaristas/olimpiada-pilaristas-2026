@@ -4,8 +4,8 @@
   "schoolName": "Colegio Nuestra Señora del Pilar (Madrid)",
   "clubName": "Club Pilaristas",
   "sourceUrl": "https://olimpiadas.colegiosmarianistas.com/resultados/?vista=seguimiento&olim=47&calendario=vigente&favoritos=MAD",
-  "lastUpdated": "2026-12-29T14:12:03.303Z",
-  "lastUpdatedText": "29/12/2026, 15:12",
+  "lastUpdated": "2026-12-29T14:58:26.428Z",
+  "lastUpdatedText": "29/12/2026, 15:58",
   "schools": [
     {
       "code": "ALB",
@@ -1937,8 +1937,11 @@
       "venueAddress": "Avda. de Bratislava, 2, 01003 Vitoria-Gasteiz",
       "court": "BC Campo 2",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Centro+Civico+Salburua+Avenida+Bratislava+2+Vitoria-Gasteiz",
-      "status": "pending",
-      "score": null,
+      "status": "final",
+      "score": [
+        "45",
+        "34"
+      ],
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2314&calendario=vigente"
     },
     {
@@ -2010,8 +2013,11 @@
       "venueAddress": "Calle Luis Heintz, 5, 01008 Vitoria-Gasteiz",
       "court": "BC Frontón",
       "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Colegio+Santa+Maria+Marianistas+Calle+Luis+Heintz+5+Vitoria-Gasteiz",
-      "status": "scheduled_live",
-      "score": null,
+      "status": "final",
+      "score": [
+        "21",
+        "12"
+      ],
       "url": "https://olimpiadas.colegiosmarianistas.com/resultados/partido/?olim=47&id=2375&calendario=vigente"
     },
     {
