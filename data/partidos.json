@@ -4,8 +4,8 @@
   "schoolName": "Colegio Nuestra Señora del Pilar (Madrid)",
   "clubName": "Club Pilaristas",
   "sourceUrl": "https://olimpiadas.colegiosmarianistas.com/resultados/?vista=seguimiento&olim=47&calendario=vigente&favoritos=MAD",
-  "lastUpdated": "2026-12-29T14:58:26.428Z",
-  "lastUpdatedText": "29/12/2026, 15:58",
+  "lastUpdated": "2026-12-29T15:43:00.034Z",
+  "lastUpdatedText": "29/12/2026, 16:43",
   "schools": [
     {
       "code": "ALB",
@@ -2305,13 +2305,13 @@
       "teamId": "vb:j:f",
       "teams": [
         "MAD",
-        "Per. SF2"
+        "VLL"
       ],
       "names": [
         "El Pilar (Madrid)",
-        "Perdedor semifinal 2"
+        "Valladolid"
       ],
-      "rival": "Perdedor semifinal 2",
+      "rival": "Valladolid",
       "madIndex": 0,
       "dep": "vb",
       "sport": "Voleibol",
